@@ -12,7 +12,7 @@ import sophroLanding from "../../assets/UIShowCase/sophrolandingpage.jpeg";
 import sophromobile from "../../assets/UIShowCase/sophro-mobile-app.jpeg";
 import sophroPatient from "../../assets/UIShowCase/SophroPatient.jpeg";
 import sophroecgkit from '../../assets/UIShowCase/sophro-ecgkit.jpeg';
-import apple from "../../assets/UIShowCase/apple.png";
+import apple from "../../assets/UIShowCase/Apple.png";
 import incon from "../../assets/UIShowCase/INCON.png";
 import mrstudio from "../../assets/UIShowCase/mrstudio.png";
 import elexishero from "../../assets/UIShowCase/elexis-hero.png";
