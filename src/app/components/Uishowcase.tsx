@@ -6,7 +6,7 @@ import tainingApp from "../../assets/UIShowCase/sophrotrainingapp.png";
 import playstore from "../../assets/UIShowCase/playstore.png";
 import criciq from "../../assets/UIShowCase/CricIQ.png";
 import onboarding from "../../assets/UIShowCase/Onboarding.png";
-import foodie from "../../assets/UIShowCase/foodie.png";
+import foodie from "../../assets/UIShowCase/Foodie.png";
 import bookly from "../../assets/UIShowCase/BooklyThumbnail.png";
 import sophroLanding from "../../assets/UIShowCase/sophrolandingpage.jpeg";
 import sophromobile from "../../assets/UIShowCase/Sophro-mobile-app.jpeg";
