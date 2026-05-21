@@ -9,7 +9,7 @@ import onboarding from "../../assets/UIShowCase/Onboarding.png";
 import foodie from "../../assets/UIShowCase/Foodie.png";
 import bookly from "../../assets/UIShowCase/BooklyThumbnail.png";
 import sophroLanding from "../../assets/UIShowCase/sophrolandingpage.jpeg";
-import sophromobile from "../../assets/UIShowCase/Sophro-mobile-app.jpeg";
+import sophromobile from "../../assets/UIShowCase/sophro-mobile-app.jpeg";
 import sophroPatient from "../../assets/UIShowCase/SophroPatient.jpeg";
 import sophroecgkit from '../../assets/UIShowCase/sophro-ecgkit.jpeg';
 import apple from "../../assets/UIShowCase/apple.png";
