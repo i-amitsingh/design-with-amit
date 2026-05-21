@@ -19,7 +19,7 @@ const experiences: ExperienceItem[] = [
     company: "cricIQ",
     period: "March 2026 - Present",
     description:
-      "Designed and developed performance analysis features at cricIQ, enabling tracking of bowlers’ speed, consistency, and progress over time. Built intuitive dashboards that transformed raw performance data into clear, actionable insights for users. Created end-to-end user experiences for performance monitoring, including speed tracking and trend analysis.",
+      "Designed the end-to-end mobile app experience for CricIQ, focusing on performance analysis features for bowlers. Created user-friendly flows for tracking bowling speed, pitchmap, and 3D trajectory. Simplified complex performance data into clear and engaging mobile experiences, helping users better understand and improve their game through intuitive UI/UX design.",
     logo: criciqLogo,
     accentColor: "#2196F3",
   },
@@ -28,7 +28,7 @@ const experiences: ExperienceItem[] = [
     company: "Sophrosyne Technologies",
     period: "Apr 2025 - Present",
     description:
-      "Designed and delivered the complete UX/UI for a Remote Patient Monitoring System tailored for users aged 40+, including login/signup, dashboards, settings, and notification flows across both patient and doctor interfaces. Created high-fidelity prototypes and design systems in Figma, prioritizing accessibility and real-time health metrics.",
+      "Led the end-to-end Product design for a Remote Patient Monitoring System at Sophrosyne Technologies, covering both mobile and web applications for patients and doctors. Conducted complete user research, mapped detailed product flows, and documented the entire user journey from onboarding to health monitoring. Designed the full experience including authentication flows, patient and doctor interfaces, notifications, settings, and real-time health tracking screens, while creating scalable design systems and high-fidelity prototypes in Figma with a strong focus on accessibility and usability for users aged 40+.",
     logo: sophrosyneLogo,
     accentColor: "#3ED0BB",
   },
@@ -37,7 +37,7 @@ const experiences: ExperienceItem[] = [
     company: "Saarthi",
     period: "Sep 2024 - Mar 2025",
     description:
-      "Designed both mobile app and website end-to-end for a job-hunting platform. Created wireframes, interactive prototypes, and complete UI designs focused on helping students discover opportunities easily and build strong career profiles.",
+      "Designed complete end-to-end product experience for Saarthi, a job-hunting platform, and Elexis, an AI-based interview preparation platform at Amaxa Tech Solutions. Led the design of both mobile apps and websites, including user flows, wireframes, interactive prototypes, and high-fidelity UI designs. Also created product pitch decks, presentations, and complete product documentation, focusing on helping students discover opportunities, prepare for interviews, and build strong career profiles through intuitive and engaging user experiences.",
     logo: saarthiLogo,
     accentColor: "#D91F26",
   },
@@ -85,7 +85,7 @@ export function Experience() {
               viewport={{ once: true }}
               className="text-5xl md:text-7xl font-semibold text-black tracking-tighter leading-none"
             >
-              Professional <span className="text-gray-400">Path</span>
+              Professional <span className="text-[#1e60ff]">Path</span>
             </motion.h2>
           </div>
 

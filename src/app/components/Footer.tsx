@@ -8,7 +8,10 @@ export function Footer() {
     { href: "#about", label: "About" },
     { href: "#experience", label: "Experience" },
     { href: "#projects", label: "Projects" },
+    { href: "#uishowcase", label: "UI Showcase" },
+    { href: "#skills", label: "Skills" },
     { href: "#events", label: "Events" },
+    { href: "#testimonials", label: "Testimonials" },
   ];
 
   const socialLinks = [
@@ -104,7 +107,7 @@ export function Footer() {
             <h3 className="text-[10px] font-mono uppercase tracking-[0.3em] text-gray-500 mb-8">
               Links
             </h3>
-            <ul className="space-y-4">
+            <ul className="grid grid-cols-2 gap-y-4 gap-x-8">
               {navLinks.map((link) => (
                 <li key={link.label}>
                   <a

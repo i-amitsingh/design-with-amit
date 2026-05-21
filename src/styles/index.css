@@ -51,10 +51,8 @@
   @apply font-semibold text-blue-600 underline underline-offset-4;
 }
 
-
-
 .notion {
-  --notion-font: 'Inter', sans-serif !important;
+  --notion-font: "Inter", sans-serif !important;
   font-size: 18px !important;
   line-height: 1.6 !important;
 }
@@ -88,28 +86,37 @@
   object-fit: cover !important;
 }
 
-
 @media (max-width: 768px) {
   .notion {
-    font-size: 16px !important; 
+    font-size: 16px !important;
   }
 
   .notion-custom-wrapper .notion-page {
-    padding: 1.5rem 16px !important; 
-    overflow-x: hidden !important; 
+    padding: 1.5rem 16px !important;
+    overflow-x: hidden !important;
   }
-  
+
   .notion-title {
-    font-size: 2.25rem !important; 
+    font-size: 2.25rem !important;
     line-height: 1.15 !important;
     margin-bottom: 1.25rem !important;
   }
 
-  .notion-callout, .notion-quote {
+  .notion-callout,
+  .notion-quote {
     padding: 1rem !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
     width: 100% !important;
     box-sizing: border-box !important;
+  }
+}
+
+@keyframes shine {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
   }
 }

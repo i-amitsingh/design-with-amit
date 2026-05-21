@@ -57,8 +57,8 @@ export const projects: Project[] = [
     title: "SehatSetu",
     tagline: "Simplifying healthcare record management",
     summary:
-      "Organised fragmented medical records into a structured, accessible system tailored for Indian users aged 40+.",
-    category: "HealthTech / Product Design",
+      "Designed a centralized medical-record management system to help Indian families easily access and manage fragmented healthcare documents.",
+    category: "HealthTech",
     image: sehatsetuThumbnail,
     link: "https://mini-snowshoe-f7b.notion.site/SehatSetu-Health-Records-Management-App-2ba6a88bfb95809b9296ecafc610af12",
     bgClass: "bg-[#F0F9F6]",
@@ -129,7 +129,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
           <div>
             <button className="group/btn relative px-8 py-4 border border-black rounded-full overflow-hidden flex items-center gap-3 transition-all duration-300 hover:shadow-lg hover:shadow-black/10">
               <span className="relative z-10 text-xs font-bold uppercase tracking-[0.2em] transition-colors duration-300 group-hover/btn:text-white">
-                See How It Works
+                Case study
               </span>
 
               <ArrowRight
@@ -142,9 +142,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
               />
             </button>
 
-            <p className="text-xs text-gray-400 mt-3">
-              Includes research, flows & final designs
-            </p>
+
           </div>
         </div>
 
@@ -186,12 +184,12 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
 
 export function Projects() {
   return (
-    <section className="py-24 bg-white">
+    <section id="projects" className="py-24 bg-white">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
         {/* HEADER */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <h2 className="text-5xl md:text-6xl font-semibold text-black tracking-tight leading-none">
-            Selected <span className="text-gray-400">Work</span>
+            Case <span className="text-gray-400">Study</span>
           </h2>
 
           <p className="text-lg text-gray-500 max-w-sm font-light leading-relaxed">

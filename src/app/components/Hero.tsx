@@ -1,7 +1,5 @@
 import {
   ArrowRight,
-  Twitter,
-  Linkedin,
   Mail,
   Sparkles,
   ArrowDown,
@@ -82,10 +80,25 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.2 }}
-            className="text-lg md:text-xl text-gray-500 max-w-2xl mb-12 font-light leading-relaxed"
+            className="text-sm md:text-xl text-gray-500 max-w-4xl mb-12 font-light leading-relaxed"
           >
-            Product Designer specializing in high-performance digital
-            experiences.
+            I design more than just screens — I create thoughtful digital experiences that feel intuitive, meaningful, and impactful. From research and strategy to final UI, I focus on building products that not only look good but also solve real user problems and create lasting experiences. <br /> <br />
+            <motion.span
+              viewport={{ once: true }}
+              animate={{
+                color: ["#9CA3AF", "#1e60ff",],
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="text-xs tracking-wide block"
+            >
+              Research → Product Strategy → User Flow → Wireframing →
+              Design System → UI Design → Prototyping → Testing →
+              Iteration → Final Experience
+            </motion.span>
           </motion.p>
 
           <div className="flex flex-col items-center gap-8 mb-20">
