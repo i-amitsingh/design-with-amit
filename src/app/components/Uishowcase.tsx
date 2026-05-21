@@ -4,7 +4,7 @@ import { ArrowUpRight, X } from "lucide-react";
 
 import tainingApp from "../../assets/UIShowCase/sophrotrainingapp.png";
 import playstore from "../../assets/UIShowCase/playstore.png";
-import criciq from "../../assets/UIShowCase/criciq.png";
+import criciq from "../../assets/UIShowCase/CricIQ.png";
 import onboarding from "../../assets/UIShowCase/Onboarding.png";
 import foodie from "../../assets/UIShowCase/foodie.png";
 import bookly from "../../assets/UIShowCase/BooklyThumbnail.png";
