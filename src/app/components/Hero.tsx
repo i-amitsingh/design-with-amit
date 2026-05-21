@@ -80,7 +80,7 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.2 }}
-            className="text-sm md:text-xl text-gray-500 max-w-4xl mb-12 font-light leading-relaxed"
+            className="text-base md:text-xl text-gray-500 max-w-4xl mb-12 font-light leading-relaxed"
           >
             I design more than just screens — I create thoughtful digital experiences that feel intuitive, meaningful, and impactful. From research and strategy to final UI, I focus on building products that not only look good but also solve real user problems and create lasting experiences. <br /> <br />
             <motion.span
