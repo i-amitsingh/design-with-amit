@@ -1,5 +1,16 @@
 import { motion } from "framer-motion";
-import Amit from "@/assets/Amit-Profile-Pic.webp";
+import { MapPin, ArrowUpRight } from "lucide-react";
+import Amit from "@/assets/Profile-Image.png";
+
+const skills = [
+  "UX Research",
+  "UI Design",
+  "Design Systems",
+  "Wireframing",
+  "Prototyping",
+  "Mobile Apps",
+  "Web Apps",
+];
 
 export function About() {
   return (
@@ -7,89 +18,123 @@ export function About() {
       id="about"
       className="relative py-24 md:py-32 overflow-hidden bg-white"
     >
-      {/* DOT BG */}
+      {/* Dot background */}
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
           backgroundImage: `radial-gradient(#000 1px, transparent 1px)`,
           backgroundSize: "40px 40px",
         }}
-      ></div>
+      />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+          {/* LEFT — Text content */}
+          <div className="order-2 lg:order-1">
+            {/* Section label */}
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-xs font-mono uppercase tracking-widest text-[#1e60ff] mb-4"
+            >
+              About Me
+            </motion.p>
 
-          {/* LEFT CONTENT (UNCHANGED) */}
-          <div className="text-white pb-12 lg:pb-24 order-2 lg:order-1 mt-24">
+            {/* Headline */}
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="text-5xl md:text-7xl text-black font-semibold mb-10 tracking-tighter leading-none"
+              transition={{ delay: 0.15 }}
+              className="text-5xl md:text-6xl font-semibold text-black tracking-tighter leading-none mb-8"
             >
-              About <span className="text-gray-400">Me</span>
+              Designer who
+              <br />
+              <span className="text-gray-400">keeps it simple.</span>
             </motion.h2>
 
+            {/* Bio — tight, plain, personal */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="text-lg text-gray-600 leading-relaxed mb-10 max-w-lg font-light"
+            >
+              I'm Amit Singh, a Product Designer based in Bengaluru. I work with
+              startups and small teams to design products that are easy to use
+              and good to look at — from the first sketch to a finished,
+              shippable product.
+            </motion.p>
+
+            {/* What I do — skills chips */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.25 }}
+              className="mb-10"
+            >
+              <p className="text-xs uppercase tracking-widest text-gray-400 mb-4">
+                What I do
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="px-4 py-2 rounded-full border border-gray-200 text-sm text-gray-600 bg-gray-50 hover:border-[#1e60ff] hover:text-[#1e60ff] transition-colors duration-200"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* CTA — subtle link to resume or contact */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
-              className="space-y-6 max-w-xl text-gray-500 text-lg font-light leading-relaxed"
+              className="flex items-center gap-6"
             >
-              <p className="text-lg leading-8 text-gray-700">
-                Hi, I’m{" "}
-                <span className="highlight-primary">Amit Singh</span>, a{" "}
-                <span className="highlight-soft">Product Designer</span> based in{" "}
-                <span className="highlight-strong">Bengaluru, India</span>,
-                working with{" "}
-                <span className="highlight-primary">early-stage startups</span>,to turn ideas into scalable digital products.
-              </p>
-
-              <p className="text-lg leading-8 text-gray-700">
-                I specialize in <span className="highlight-primary">UI/UX design, product thinking, and building design systems</span>  that improve consistency and speed across teams. I’ve worked on end-to-end product experiences-from onboarding flows to complex dashboards-focusing on <span className="highlight-soft">clarity, usability, and real-world impact</span>.
-              </p>
-
-              <p className="text-lg leading-8 text-gray-700">My approach combines <span className="highlight-soft">user-centered design, structured problem-solving, and rapid iteration</span> to create experiences that are simple, effective, and built to scale.</p>
+              <a
+                href="https://cal.com/iamit7245/15min"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 text-sm font-mono uppercase tracking-widest text-black border-b border-black pb-0.5 hover:text-[#1e60ff] hover:border-[#1e60ff] transition-colors duration-200"
+              >
+                Book a Call
+                <ArrowUpRight
+                  size={14}
+                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </a>
             </motion.div>
           </div>
 
-          {/* RIGHT IMAGE CARD */}
+          {/* RIGHT — Image card */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
             className="relative flex justify-center lg:justify-end order-1 lg:order-2"
           >
-            <div className="w-full max-w-md bg-white rounded-[32px] shadow-[0_25px_70px_rgba(0,0,0,0.12)] p-4 hover:scale-[1.02] transition duration-500">
-
-              {/* IMAGE */}
-              <div className="rounded-[24px] overflow-hidden">
+            <div className="relative w-full max-w-sm">
+              {/* Main image */}
+              <div className="rounded-[20px] overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.1)] hover:shadow-[0_30px_80px_rgba(30,96,255,0.15)] transition-shadow duration-500">
                 <img
                   src={Amit}
-                  alt="Amit Singh Profile"
-                  className="w-full h-[420px] object-cover"
+                  alt="Amit Singh — Product Designer"
+                  className="w-full h-[480px] object-cover"
                 />
               </div>
 
-              {/* PROFILE FOOTER */}
-              <div className="flex items-center justify-center mt-4 px-2">
-
-                <div className="flex items-center gap-3">
-                  <div>
-                    <p className="text-sm font-semibold text-gray-800">
-                      @amit_singh
-                    </p>
-                    <p className="text-xs text-gray-500">
-                      Product Designer
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
           </motion.div>
-
         </div>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Sparkles, Users } from "lucide-react";
+import { motion } from "framer-motion";
+import { Users } from "lucide-react";
 
 const events = [
   {
@@ -40,9 +41,10 @@ const events = [
   },
 ];
 
+const marqueeEvents = [...events, ...events, ...events, ...events];
+
 export function Events() {
   const [isPaused, setIsPaused] = useState(false);
-  const marqueeEvents = [...events, ...events, ...events, ...events];
 
   return (
     <section
@@ -55,25 +57,52 @@ export function Events() {
           backgroundImage: `radial-gradient(#000 1px, transparent 1px)`,
           backgroundSize: "40px 40px",
         }}
-      ></div>
+      />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 mb-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
-          <div className="max-w-2xl">
-            <h2 className="text-5xl md:text-7xl font-semibold text-black tracking-tighter leading-none">
-              Events & <span className="text-[#1e60ff]">Impact</span>
-            </h2>
+      {/* Header — matches Testimonials pattern */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
+          <div>
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              className="text-xs font-mono uppercase tracking-widest text-[#1e60ff] mb-4"
+            >
+              Events
+            </motion.p>
+            <motion.h2
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-5xl md:text-7xl font-semibold text-black tracking-tighter leading-none"
+            >
+              Talks I've{" "}
+              <span className="text-gray-400">organized</span>
+            </motion.h2>
           </div>
-          <p className="text-xl text-gray-500 max-w-sm font-light leading-relaxed">
-            Building the design ecosystem through workshops and knowledge
-            sharing.
-          </p>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-lg text-gray-500 max-w-xs font-light leading-relaxed"
+          >
+            Bringing designers, developers, and founders together to share what
+            actually works.
+          </motion.p>
         </div>
       </div>
 
-      <div className="relative w-full overflow-hidden flex pb-10">
+      {/* Marquee */}
+      <div className="relative w-full overflow-hidden pb-4">
+
+        {/* Edge fades */}
+        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-gray-50 to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-gray-50 to-transparent z-10 pointer-events-none" />
+
         <div
-          className="flex gap-6 md:gap-8 w-max px-4 animate-marquee"
+          className="flex gap-5 w-max px-6 animate-marquee"
           style={{ animationPlayState: isPaused ? "paused" : "running" }}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
@@ -81,41 +110,37 @@ export function Events() {
           {marqueeEvents.map((event, index) => (
             <div
               key={index}
-              className="group relative w-[320px] md:w-[420px] flex-shrink-0 bg-white p-3 rounded-[32px] border border-gray-200/60 shadow-sm hover:shadow-2xl hover:shadow-[#1e60ff]/10 transition-all duration-500 cursor-pointer"
+              className="group relative w-[320px] md:w-[420px] flex-shrink-0 bg-white p-3 rounded-[28px] border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-black/5 hover:-translate-y-1 transition-all duration-400 cursor-default"
             >
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[24px] bg-gray-100">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-gray-100">
                 <img
                   src={event.image}
                   alt={event.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
-                <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 bg-white/90 backdrop-blur-md rounded-full shadow-sm">
-                  <Sparkles size={12} className="text-[#1e60ff]" />
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-black font-bold">
-                    {event.type}
-                  </span>
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
               </div>
 
               <div className="p-6">
-                <h4 className="text-2xl font-semibold text-black tracking-tight mb-3 transition-colors group-hover:text-[#1e60ff]">
+                <h4 className="text-xl font-semibold text-black tracking-tight mb-3 group-hover:text-[#1e60ff] transition-colors duration-300">
                   {event.title}
                 </h4>
                 <div className="flex items-center gap-2 mb-4">
-                  <Users size={14} className="text-gray-400" />
-                  <p className="text-gray-500 text-[11px] font-mono uppercase tracking-[0.2em]">
-                    Guest:{" "}
+                  <Users size={13} className="text-gray-400 flex-shrink-0" />
+                  <p className="text-[10px] font-mono uppercase tracking-widest text-gray-400">
+                    Guest —{" "}
                     <span className="text-black font-semibold">
                       {event.speaker}
                     </span>
                   </p>
                 </div>
-                <p className="text-gray-500 font-light leading-relaxed text-sm line-clamp-3">
+                <p className="text-gray-500 text-sm font-light leading-relaxed line-clamp-3">
                   {event.description}
                 </p>
-                <div className="mt-6 h-[2px] w-12 bg-gray-100 group-hover:w-full group-hover:bg-[#1e60ff] transition-all duration-500 rounded-full" />
               </div>
+
+              {/* Bottom accent — matches Testimonials */}
+              <div className="absolute bottom-0 left-8 right-8 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#1e60ff]/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </div>
           ))}
         </div>

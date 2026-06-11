@@ -1,5 +1,5 @@
 import React from "react";
-import { Linkedin, Mail, Twitter, ArrowUpRight, Sparkles } from "lucide-react";
+import { Linkedin, Mail, Twitter, ArrowUpRight, Sparkles, CalendarDays } from "lucide-react";
 import { motion } from "framer-motion";
 
 export function Footer() {
@@ -15,6 +15,11 @@ export function Footer() {
   ];
 
   const socialLinks = [
+    {
+      icon: <CalendarDays size={20} />,
+      href: "https://cal.com/iamit7245/15min",
+      label: "Schedule a Call",
+    },
     {
       icon: <Linkedin size={20} />,
       href: "https://www.linkedin.com/in/iamit7245/",
@@ -92,8 +97,7 @@ export function Footer() {
                 Amit Singh
               </a>
               <p className="text-gray-400 font-light text-sm max-w-sm leading-relaxed mb-8">
-                Product Designer specializing in high-performance digital
-                experiences, visual identity, and functional minimalism.
+                I design more than just screens. I design experiences that people love to use, businesses value, and teams are proud to build.
               </p>
             </div>
             <div className="flex items-center gap-2 text-gray-500 text-[10px] font-mono uppercase tracking-widest">
@@ -143,7 +147,7 @@ export function Footer() {
             <div className="mt-12 flex items-center gap-3 border border-gray-700 rounded-full px-4 py-2 w-max">
               <Sparkles className="w-3.5 h-3.5 " />
               <span className="text-gray-400 text-[10px] font-mono uppercase tracking-widest">
-                Available for freelance
+                Available For New Project
               </span>
             </div>
           </div>

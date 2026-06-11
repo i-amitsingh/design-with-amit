@@ -4,10 +4,10 @@ import {
   Search,
   PlusCircle,
   Database,
-  ArrowRight,
+  ArrowUpRight,
 } from "lucide-react";
 import booklyThumbnail from "@/assets/booklyThumbnail.png";
-import sehatsetuThumbnail from "@/assets/sehatSetuThumbnail.png"
+import sehatsetuThumbnail from "@/assets/sehatSetuThumbnail.png";
 
 interface Tool {
   name: string;
@@ -23,156 +23,151 @@ interface Project {
   image: string;
   link: string;
   bgClass: string;
-  accentText: string;
-  accentBg: string;
+  accentColor: string;
   tools: Tool[];
 }
 
 interface ProjectCardProps {
   project: Project;
+  index: number;
 }
 
 export const projects: Project[] = [
   {
     id: "Bookly",
     title: "Bookly",
-    tagline: "Turn reading intent into consistent habit",
+    tagline: "Helping young readers build a daily reading habit",
     summary:
-      "Designed a distraction-free reading experience for young users to help them read consistently in short, fragmented time slots.",
-    category: "Product Design",
+      "Many people want to read more but struggle to stay consistent. I designed Bookly to fit reading into short, everyday moments — no pressure, no distractions, just progress.",
+    category: "Mobile App · Product Design",
     image: booklyThumbnail,
     link: "https://www.notion.so/Bookly-UX-Case-Study-3526a88bfb9580e2a3aace7fa75a5f7a?source=copy_link",
     bgClass: "bg-[#F8FAFC]",
-    accentText: "text-[#0D9488]",
-    accentBg: "bg-[#0D9488]",
+    accentColor: "#0D9488",
     tools: [
-      { name: "User Research", icon: <Search size={18} /> },
-      { name: "UX Strategy", icon: <Activity size={18} /> },
-      { name: "Interaction Design", icon: <PlusCircle size={18} /> },
-      { name: "Prototyping", icon: <Database size={18} /> },
+      { name: "User Research", icon: <Search size={15} /> },
+      { name: "UX Strategy", icon: <Activity size={15} /> },
+      { name: "Interaction Design", icon: <PlusCircle size={15} /> },
+      { name: "Prototyping", icon: <Database size={15} /> },
     ],
   },
   {
     id: "SehatSetu",
     title: "SehatSetu",
-    tagline: "Simplifying healthcare record management",
+    tagline: "One place for all your family's health records",
     summary:
-      "Designed a centralized medical-record management system to help Indian families easily access and manage fragmented healthcare documents.",
-    category: "HealthTech",
+      "Health documents in India are scattered across hospitals, apps, and paper files. I designed SehatSetu so families can store, find, and share records easily — without the chaos.",
+    category: "Mobile App · HealthTech",
     image: sehatsetuThumbnail,
     link: "https://mini-snowshoe-f7b.notion.site/SehatSetu-Health-Records-Management-App-2ba6a88bfb95809b9296ecafc610af12",
     bgClass: "bg-[#F0F9F6]",
-    accentText: "text-[#0D9488]",
-    accentBg: "bg-[#0D9488]",
+    accentColor: "#0D9488",
     tools: [
-      { name: "User Research", icon: <Search size={18} /> },
-      { name: "Information Architecture", icon: <Database size={18} /> },
-      { name: "UX Strategy", icon: <Activity size={18} /> },
-      { name: "Prototyping", icon: <PlusCircle size={18} /> },
+      { name: "User Research", icon: <Search size={15} /> },
+      { name: "Information Architecture", icon: <Database size={15} /> },
+      { name: "UX Strategy", icon: <Activity size={15} /> },
+      { name: "Prototyping", icon: <PlusCircle size={15} /> },
     ],
   },
 ];
 
-const ProjectCard = ({ project }: ProjectCardProps) => {
+const ProjectCard = ({ project, index }: ProjectCardProps) => {
+  const isEven = index % 2 === 0;
+
   return (
     <div
       onClick={() => window.open(project.link, "_blank")}
       className="group cursor-pointer"
     >
       <div
-        className={`w-full ${project.bgClass} rounded-[40px] p-8 md:p-14 lg:p-20 flex flex-col lg:flex-row gap-12 lg:gap-20 items-center transition-all duration-500 ease-in-out border border-transparent hover:border-black/5 hover:shadow-xs`}
+        className={`w-full ${project.bgClass} rounded-[32px] p-8 md:p-12 lg:p-16 flex flex-col lg:flex-row gap-12 lg:gap-16 items-center border border-transparent hover:border-black/5 hover:shadow-sm transition-all duration-500 ${!isEven ? "lg:flex-row-reverse" : ""
+          }`}
       >
-        {/* LEFT CONTENT */}
-        <div className="w-full lg:w-[48%] flex flex-col justify-center order-2 lg:order-1">
-          <div className="mb-8">
-            {/* CATEGORY */}
-            <span
-              className={`${project.accentText} font-bold text-xs uppercase tracking-[0.25em] mb-4 block`}
-            >
-              {project.category}
-            </span>
+        {/* LEFT / TEXT CONTENT */}
+        <div className="w-full lg:w-[46%] flex flex-col justify-center">
 
-            {/* TITLE */}
-            <h3 className="text-5xl md:text-6xl font-semibold text-[#111827] mb-4 leading-[1] tracking-tight">
-              {project.title}
-            </h3>
+          {/* Category label — consistent with other sections */}
+          <p
+            className="text-xs font-mono uppercase tracking-widest mb-4"
+            style={{ color: project.accentColor }}
+          >
+            {project.category}
+          </p>
 
-            {/* TAGLINE */}
-            <p className="text-sm text-gray-500 font-medium mb-4">
-              {project.tagline}
-            </p>
+          {/* Title */}
+          <h3 className="text-4xl md:text-5xl font-semibold text-black mb-3 leading-tight tracking-tighter">
+            {project.title}
+          </h3>
 
-            {/* SUMMARY */}
-            <p className="text-lg md:text-lg text-[#4B5563] leading-relaxed max-w-lg font-light">
-              {project.summary}
-            </p>
-          </div>
+          {/* Tagline */}
+          <p className="text-base font-medium text-gray-700 mb-4">
+            {project.tagline}
+          </p>
 
-          {/* TOOLS */}
-          <div className="flex flex-wrap gap-4 mb-10">
+          {/* Summary — plain, client-readable */}
+          <p className="text-base text-gray-500 leading-relaxed font-light mb-8 max-w-md">
+            {project.summary}
+          </p>
+
+          {/* Tools used */}
+          <div className="flex flex-wrap gap-2 mb-10">
             {project.tools.map((tool, i) => (
-              <div
+              <span
                 key={i}
-                className="flex items-center gap-3 text-[#111827]/80 font-medium"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-200 bg-white text-xs text-gray-600 font-medium"
               >
-                <span
-                  className={`p-2 bg-white rounded-xl shadow-sm border border-gray-100 ${project.accentText}`}
-                >
-                  {tool.icon}
-                </span>
-                <span className="text-sm">{tool.name}</span>
-              </div>
+                <span style={{ color: project.accentColor }}>{tool.icon}</span>
+                {tool.name}
+              </span>
             ))}
           </div>
 
-          {/* CTA */}
+          {/* CTA — consistent with Hero / About style */}
           <div>
-            <button className="group/btn relative px-8 py-4 border border-black rounded-full overflow-hidden flex items-center gap-3 transition-all duration-300 hover:shadow-lg hover:shadow-black/10">
-              <span className="relative z-10 text-xs font-bold uppercase tracking-[0.2em] transition-colors duration-300 group-hover/btn:text-white">
-                Case study
+            <button
+              className="group/btn relative px-8 py-4 border border-black rounded-full overflow-hidden inline-flex items-center gap-3 transition-all duration-500"
+            >
+              <span className="relative z-10 text-[10px] font-mono uppercase tracking-[0.2em] transition-colors duration-300 group-hover/btn:text-white">
+                Read Case Study
               </span>
-
-              <ArrowRight
-                size={16}
-                className="relative z-10 transition-transform duration-300 group-hover/btn:translate-x-1.5 group-hover/btn:text-white"
+              <ArrowUpRight
+                size={14}
+                className="relative z-10 transition-all duration-300 group-hover/btn:text-white group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
               />
-
               <div
-                className={`absolute inset-0 ${project.accentBg} translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300`}
+                className="absolute inset-0 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-500 ease-in-out"
+                style={{ backgroundColor: project.accentColor }}
               />
             </button>
-
-
           </div>
         </div>
 
-        {/* RIGHT IMAGE */}
-        <div className="w-full lg:w-[52%] order-1 lg:order-2">
-          <div className="relative w-full rounded-[28px] bg-white p-3 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.12)] border border-black/[0.04] transition-all duration-500">
-            {/* TOP BAR */}
-            <div className="flex items-center gap-2 px-4 py-3 bg-[#F9FAFB] rounded-t-[20px] border-b border-gray-100">
+        {/* RIGHT / IMAGE */}
+        <div className="w-full lg:w-[54%]">
+          <div className="relative w-full rounded-[24px] bg-white shadow-[0_20px_50px_-15px_rgba(0,0,0,0.1)] border border-black/[0.04] overflow-hidden transition-all duration-500 group-hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.15)]">
 
-
-              <div className="mx-auto text-center pr-6">
-                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">
-                  {project.id}
-                </span>
-              </div>
+            {/* Mock browser bar */}
+            <div className="flex items-center gap-1.5 px-4 py-3 bg-gray-50 border-b border-gray-100">
+              <span className="w-2.5 h-2.5 rounded-full bg-red-300" />
+              <span className="w-2.5 h-2.5 rounded-full bg-yellow-300" />
+              <span className="w-2.5 h-2.5 rounded-full bg-green-300" />
+              <span className="mx-auto text-[10px] font-mono text-gray-400 uppercase tracking-widest pr-8">
+                {project.id}
+              </span>
             </div>
 
-            {/* IMAGE */}
-            <div className="relative w-full aspect-[4/3] rounded-b-[20px] overflow-hidden">
+            {/* Image */}
+            <div className="relative w-full aspect-[4/3] overflow-hidden">
               <img
                 src={project.image}
                 alt={project.title}
-                className="w-full h-full object-cover transition-transform duration-[1.5s]"
+                className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-[1.03]"
               />
-
-
-              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-end p-6">
-                <p className="text-white text-sm">
-                  {project.tagline}
-                </p>
+              {/* Hover overlay */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6"
+                style={{ background: `linear-gradient(to top, ${project.accentColor}cc, transparent)` }}
+              >
+                <p className="text-white text-sm font-medium">{project.tagline}</p>
               </div>
             </div>
           </div>
@@ -184,24 +179,30 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
 
 export function Projects() {
   return (
-    <section id="projects" className="py-24 bg-white">
+    <section id="projects" className="py-24 md:py-32 bg-white">
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10">
-        {/* HEADER */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <h2 className="text-5xl md:text-6xl font-semibold text-black tracking-tight leading-none">
-            Case <span className="text-gray-400">Study</span>
-          </h2>
 
-          <p className="text-lg text-gray-500 max-w-sm font-light leading-relaxed">
-            A collection of impactful products solving real-world problems
-            through research, strategy, and thoughtful design.
+        {/* Header — consistent with Experience / About */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div>
+            <p className="text-xs font-mono uppercase tracking-widest text-[#1e60ff] mb-4">
+              Case Studies
+            </p>
+            <h2 className="text-5xl md:text-7xl font-semibold text-black tracking-tighter leading-none">
+              Selected <span className="text-gray-400">Work</span>
+            </h2>
+          </div>
+
+          <p className="text-lg text-gray-500 max-w-xs font-light leading-relaxed">
+            Real problems, real users. Here's how I think through design from
+            start to finish.
           </p>
         </div>
 
-        {/* PROJECT LIST */}
-        <div className="flex flex-col gap-20">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+        {/* Project list */}
+        <div className="flex flex-col gap-8">
+          {projects.map((project, index) => (
+            <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>
       </div>
