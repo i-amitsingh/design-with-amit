@@ -74,7 +74,7 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               onClick={(e) => scrollToSection(e, link.href)}
-              className="text-[13px] font-medium uppercase tracking-[0.15em] text-gray-500 hover:text-[#1e60ff] transition-all duration-300 relative group"
+              className="text-[15px] font-medium uppercase tracking-[0.15em] text-gray-500 hover:text-[#1e60ff] transition-all duration-300 relative group"
             >
               {link.label}
               <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-[#1e60ff] transition-all duration-300 group-hover:w-full" />

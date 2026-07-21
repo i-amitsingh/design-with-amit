@@ -30,12 +30,12 @@ export function Footer() {
             <a href="#home" className="text-lg font-semibold text-black tracking-tight logo">
               Amit Singh
             </a>
-            <p className="text-sm text-gray-500 font-light leading-relaxed mt-3">
+            <p className="text-base text-gray-500 font-light leading-relaxed mt-3">
               Product designer focused on UX research, interface design, and building products people actually use.
             </p>
             <a
               href="mailto:amitmansingh2003@gmail.com"
-              className="inline-block mt-4 text-sm text-[#1e60ff] hover:underline"
+              className="inline-block mt-4 text-base text-[#1e60ff] hover:underline"
             >
               amitmansingh2003@gmail.com
             </a>
@@ -52,7 +52,7 @@ export function Footer() {
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="text-sm text-gray-600 hover:text-black transition-colors duration-200"
+                      className="text-base text-gray-600 hover:text-black transition-colors duration-200"
                     >
                       {link.label}
                     </a>
@@ -71,7 +71,7 @@ export function Footer() {
                       href={s.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2.5 text-sm text-gray-600 hover:text-black transition-colors duration-200"
+                      className="inline-flex items-center gap-2.5 text-base text-gray-600 hover:text-black transition-colors duration-200"
                     >
                       {s.icon}
                       {s.label}
@@ -86,12 +86,12 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-gray-100 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-gray-400">
+          <p className="text-sm text-gray-400">
             © {new Date().getFullYear()} Amit Singh. All rights reserved.
           </p>
           <div className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
-            <p className="text-xs text-gray-400">Available for freelance & full-time roles</p>
+            <p className="text-sm text-gray-400">Available for freelance & full-time roles</p>
           </div>
         </div>
 

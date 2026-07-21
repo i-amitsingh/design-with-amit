@@ -57,7 +57,7 @@ export function Events() {
               Talks I've <span className="text-gray-400">organized</span>
             </h2>
           </div>
-          <p className="text-base text-gray-500 max-w-xs font-light leading-relaxed">
+          <p className="text-lg text-gray-500 max-w-xs font-light leading-relaxed">
             Small community talks where people share what they've actually learned - not the polished version.
           </p>
         </div>
@@ -83,15 +83,15 @@ export function Events() {
                 <h4 className="text-xl font-semibold text-black tracking-tight mb-2 leading-snug">
                   {events[0].title}
                 </h4>
-                <p className="text-sm text-gray-500 font-light leading-relaxed">
+                <p className="text-base text-gray-500 font-light leading-relaxed">
                   {events[0].description}
                 </p>
               </div>
 
               {/* Speaker */}
               <div className="mt-6 pt-5 border-t border-gray-100">
-                <p className="text-sm font-semibold text-black leading-none">{events[0].speaker}</p>
-                <p className="text-xs text-gray-400 mt-0.5">{events[0].role}</p>
+                <p className="text-base font-semibold text-black leading-none">{events[0].speaker}</p>
+                <p className="text-sm text-gray-400 mt-0.5">{events[0].role}</p>
               </div>
             </div>
           </div>
@@ -116,10 +116,10 @@ export function Events() {
                 {/* Content */}
                 <div className="flex flex-col justify-between p-4 flex-1 min-w-0">
                   <div>
-                    <h4 className="text-sm font-semibold text-black tracking-tight leading-snug mb-1">
+                    <h4 className="text-base font-semibold text-black tracking-tight leading-snug mb-1">
                       {event.title}
                     </h4>
-                    <p className="text-xs text-gray-500 font-light leading-relaxed line-clamp-2">
+                    <p className="text-sm text-gray-500 font-light leading-relaxed line-clamp-2">
                       {event.description}
                     </p>
                   </div>
@@ -127,8 +127,8 @@ export function Events() {
                   {/* Speaker */}
                   <div className="mt-3 pt-3 border-t border-gray-100">
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-black leading-none truncate">{event.speaker}</p>
-                      <p className="text-[10px] text-gray-400 mt-0.5 truncate">{event.role}</p>
+                      <p className="text-sm font-semibold text-black leading-none truncate">{event.speaker}</p>
+                      <p className="text-xs text-gray-400 mt-0.5 truncate">{event.role}</p>
                     </div>
                   </div>
                 </div>

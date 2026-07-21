@@ -68,12 +68,12 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
           <h3 className="text-3xl md:text-4xl font-semibold text-black mb-2 leading-tight tracking-tighter">
             {project.title}
           </h3>
-          <p className="text-sm font-medium text-gray-700 mb-3">{project.tagline}</p>
+          <p className="text-md font-medium text-gray-700 mb-3">{project.tagline}</p>
           <p className="text-lg text-gray-500 leading-relaxed font-light mb-6 max-w-md">{project.summary}</p>
 
           <div className="flex flex-wrap gap-2 mb-8">
             {project.tools.map((tool, i) => (
-              <span key={i} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 bg-white text-xs text-gray-600 font-medium">
+              <span key={i} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 bg-white text-sm text-gray-600 font-medium">
                 <span style={{ color: project.accentColor }}>{tool.icon}</span>
                 {tool.name}
               </span>
@@ -118,7 +118,7 @@ export function Projects() {
               Selected <span className="text-gray-400">Work</span>
             </h2>
           </div>
-          <p className="text-base text-gray-500 max-w-xs font-light leading-relaxed">
+          <p className="text-lg text-gray-500 max-w-xs font-light leading-relaxed">
             Two projects where I went deep - from research to final handoff.
           </p>
         </div>

@@ -103,11 +103,11 @@ export function About() {
               <span className="text-gray-400">keeps it simple.</span>
             </h2>
 
-            <p className="text-base md:text-lg text-gray-600 leading-relaxed mb-4 font-light">
+            <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-4 font-light">
               I'm Amit, a product designer based in Bengaluru. For the past 1.5 years I've been working with early-stage startups - designing health apps, student tools, and sports tech from scratch.
             </p>
 
-            <p className="text-base text-gray-500 leading-relaxed mb-10 font-light">
+            <p className="text-lg text-gray-500 leading-relaxed mb-10 font-light">
               I like getting involved early, when things are messy and the right design decisions actually matter. I work mostly in Figma and stay close to the product side - not just the visuals.
             </p>
 

@@ -1,75 +1,62 @@
 import React from "react";
 
-const categories = [
-  {
-    title: "Design Skills",
-    label: "SKILLS",
-    desc: "What I actually do on a project",
-    accent: "#1e60ff",
-    chipBg: "#EFF6FF",
-    chipText: "#1e40af",
-    cardBg: "#f8faff",
-    shadow: "0 8px 32px rgba(30,96,255,0.10)",
-    items: ["User Research", "Wireframing", "Prototyping", "Design Systems", "Usability Testing", "Journey Mapping", "Information Architecture", "Empathy Mapping"],
-    full: true,
-  },
-  {
-    title: "Design Tools",
-    label: "TOOLS",
-    desc: "Software I open every day",
-    accent: "#0D9488",
-    chipBg: "#F0FDFA",
-    chipText: "#0F766E",
-    cardBg: "#f7fffe",
-    shadow: "0 8px 32px rgba(13,148,136,0.10)",
-    items: ["Figma", "Miro", "Whimsical", "Balsamiq", "Canva", "Notion"],
-    full: false,
-  },
-  {
-    title: "Dev & Code",
-    label: "CODE",
-    desc: "Can build what I design",
-    accent: "#7C3AED",
-    chipBg: "#F5F3FF",
-    chipText: "#5b21b6",
-    cardBg: "#faf8ff",
-    shadow: "0 8px 32px rgba(124,58,237,0.10)",
-    items: ["HTML", "CSS", "ReactJS", "Tailwind CSS", "JavaScript", "TypeScript", "GitHub"],
-    full: false,
-  },
+const designSkills = [
+  "User Research", "Wireframing", "Prototyping", "Design Systems",
+  "Usability Testing", "Journey Mapping", "Information Architecture", "Empathy Mapping",
+];
+
+const chipRotations = ["-2.2deg", "1.5deg", "-1deg", "2.2deg", "-1.5deg", "1.1deg", "-2deg", "0.8deg"];
+
+const designTools = [
+  { name: "Figma", icon: "https://img.icons8.com/color/48/figma.png", bg: "#FAF5FF" },
+  { name: "Miro", icon: "https://imgs.search.brave.com/2Q51IKKIGUuyHlrkPC_VMcdfAHQYYqm5fvRjXPCzb_Q/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/YnJhbmRmZXRjaC5p/by9pZEFuRFRGYXBZ/L3cvNDAwL2gvNDAw/L3RoZW1lL2Rhcmsv/aWNvbi5wbmc_Yz0x/YnhpZDY0TXVwN2Fj/emV3U0FZTVgmdD0x/NzUxMzcyOTAzOTY0", bg: "#FFFBEB" },
+  { name: "Notion", icon: "https://img.icons8.com/color/48/notion.png", bg: "#F5F5F5" },
+  { name: "Canva", icon: "https://img.icons8.com/color/48/canva.png", bg: "#ECFEFF" },
+  { name: "Whimsical", icon: "https://whimsical.com/_astro/logo@110x20.NZ0Q0oGO.svg", bg: "#F3EEFF" },
+  { name: "Balsamiq", icon: "https://balsamiq.com/assets/logo.svg", bg: "#FFF2EE" },
+];
+
+const devSkills = [
+  { name: "HTML", color: "#E34F26" },
+  { name: "CSS", color: "#264de4" },
+  { name: "React", color: "#61DAFB" },
+  { name: "Tailwind", color: "#38BDF8" },
+  { name: "JavaScript", color: "#F7DF1E" },
+  { name: "TypeScript", color: "#3178C6" },
+  { name: "GitHub", color: "#aaa" },
 ];
 
 const steps = [
   {
-    label: "Phase 1",
+    label: "1",
     title: "Discover",
     color: "#FFE566",
     rotate: "-2.2deg",
     desc: "Talk to users, dig into the problem space. Figure out what's actually worth solving before touching Figma.",
   },
   {
-    label: "Phase 2",
+    label: "2",
     title: "Define",
     color: "#FF9FC8",
     rotate: "1.5deg",
     desc: "Turn messy research into a clear brief — who the users are, what they struggle with, what success looks like.",
   },
   {
-    label: "Phase 3",
+    label: "3",
     title: "Ideate",
     color: "#7DD8F8",
     rotate: "-1deg",
     desc: "Sketch flows and structures before touching pixels. Low-fi first so bad ideas can die fast.",
   },
   {
-    label: "Phase 4",
+    label: "4",
     title: "Design",
     color: "#A8E6A0",
     rotate: "2deg",
     desc: "High-fidelity screens, a component library, and a prototype that feels like the real thing.",
   },
   {
-    label: "Phase 5",
+    label: "5",
     title: "Test & Ship",
     color: "#FFB366",
     rotate: "-1.5deg",
@@ -95,77 +82,149 @@ export function SkillsTimeline() {
               My <span className="text-gray-400">Toolbox</span>
             </h2>
           </div>
-          <p className="text-base text-gray-500 max-w-xs font-light leading-relaxed">
+          <p className="text-lg text-gray-500 max-w-xs font-light leading-relaxed">
             What I reach for on most projects, day to day.
           </p>
         </div>
 
-        {/* Full-width Design Skills card */}
-        {categories.filter(c => c.full).map((cat) => (
+        {/* ── BENTO GRID ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 mb-20 md:mb-24">
+
+          {/* ── Design Skills — large left card (notebook style) ── */}
           <div
-            key={cat.title}
-            className="relative rounded-2xl p-7 md:p-10 mb-4 overflow-hidden"
-            style={{ backgroundColor: cat.cardBg, boxShadow: cat.shadow, borderTop: `3px solid ${cat.accent}` }}
+            className="lg:col-span-3 relative rounded-2xl overflow-hidden"
+            style={{
+              background: "#fafaf8",
+              border: "1px solid #e8e8e4",
+              boxShadow: "0 8px 40px rgba(0,0,0,0.06)",
+            }}
           >
-            <span
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-[80px] md:text-[110px] font-black leading-none select-none pointer-events-none"
-              style={{ color: cat.accent, opacity: 0.05, letterSpacing: "-0.05em" }}
-            >
-              {cat.label}
-            </span>
-
-            <div className="mb-6 relative z-10">
-              <h3 className="text-lg font-semibold text-black tracking-tight">{cat.title}</h3>
-              <p className="text-xs text-gray-400 mt-0.5">{cat.desc}</p>
-            </div>
-
-            <div className="flex flex-wrap gap-2 relative z-10">
-              {cat.items.map((item) => (
-                <span
-                  key={item}
-                  className="px-4 py-2 rounded-full text-sm font-medium"
-                  style={{ backgroundColor: cat.chipBg, color: cat.chipText }}
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-
-        {/* Two-column: Tools + Dev */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-20 md:mb-24">
-          {categories.filter(c => !c.full).map((cat) => (
+            {/* Ruled notebook lines */}
             <div
-              key={cat.title}
-              className="relative rounded-2xl p-6 md:p-8 overflow-hidden"
-              style={{ backgroundColor: cat.cardBg, boxShadow: cat.shadow, borderTop: `3px solid ${cat.accent}` }}
-            >
-              <span
-                className="absolute right-3 bottom-3 text-[64px] font-black leading-none select-none pointer-events-none"
-                style={{ color: cat.accent, opacity: 0.06, letterSpacing: "-0.05em" }}
-              >
-                {cat.label}
-              </span>
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                backgroundImage: "repeating-linear-gradient(transparent, transparent 31px, #e8e4d9 31px, #e8e4d9 32px)",
+                backgroundPositionY: "52px",
+                opacity: 0.5,
+              }}
+            />
+            {/* Left margin line */}
+            <div className="absolute left-12 top-0 bottom-0 w-px pointer-events-none" style={{ background: "#f0a0a0", opacity: 0.35 }} />
 
-              <div className="mb-5 relative z-10">
-                <h3 className="text-base font-semibold text-black tracking-tight">{cat.title}</h3>
-                <p className="text-xs text-gray-400 mt-0.5">{cat.desc}</p>
+            <div className="relative z-10 p-8 px-16 md:p-10 md:px-16">
+              {/* Header */}
+              <div className="flex items-start justify-between mb-8">
+                <div>
+                  <p className="text-[10px] font-mono uppercase tracking-widest text-[#1e60ff] mb-1">01 · Design Skills</p>
+                  <h3 className="text-xl font-semibold text-black tracking-tight">What I do on a project</h3>
+                </div>
+                {/* Pencil icon */}
+                <span className="text-2xl opacity-60 select-none">✏️</span>
               </div>
 
-              <div className="flex flex-wrap gap-2 relative z-10">
-                {cat.items.map((item) => (
+              {/* Scattered chips */}
+              <div className="flex flex-wrap gap-3">
+                {designSkills.map((skill, i) => (
                   <span
-                    key={item}
-                    className="px-3 py-1.5 rounded-full text-xs font-medium"
-                    style={{ backgroundColor: cat.chipBg, color: cat.chipText }}
+                    key={skill}
+                    className="inline-block px-4 py-2 rounded-full text-sm font-medium bg-white text-[#1e3a8a] border border-blue-100"
+                    style={{
+                      transform: `rotate(${chipRotations[i % chipRotations.length]})`,
+                      boxShadow: "0 2px 8px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04)",
+                    }}
                   >
-                    {item}
+                    {skill}
                   </span>
                 ))}
               </div>
+
+              {/* Footer note */}
+              <p className="handwrite text-gray-400 mt-8 text-base" style={{ fontSize: "1rem" }}>
+                — things I've shipped, not just studied
+              </p>
             </div>
-          ))}
+          </div>
+
+          {/* Right column — Tools + Dev stacked */}
+          <div className="lg:col-span-2 flex flex-col gap-4">
+
+            {/* ── Design Tools — dark card ── */}
+            <div
+              className="relative rounded-2xl overflow-hidden flex-1"
+              style={{ background: "#111217", boxShadow: "0 8px 40px rgba(0,0,0,0.18)" }}
+            >
+              {/* Subtle noise texture overlay */}
+              <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
+                style={{ backgroundImage: "radial-gradient(#fff 1px, transparent 1px)", backgroundSize: "12px 12px" }} />
+
+              <div className="relative z-10 p-6 md:p-8">
+                <div className="mb-6">
+                  <p className="text-[10px] font-mono uppercase tracking-widest text-[#0D9488] mb-1">02 · Design Tools</p>
+                  <h3 className="text-lg font-semibold text-white tracking-tight">Software I open every day</h3>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  {designTools.map((tool) => (
+                    <div
+                      key={tool.name}
+                      className="flex items-center gap-3 rounded-xl px-3 py-2.5"
+                      style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}
+                    >
+                      {/* Brand icon */}
+                      <div
+                        className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                        style={{ background: tool.bg }}
+                      >
+                        <img src={tool.icon} alt={tool.name} className="w-5 h-5 object-contain" />
+                      </div>
+                      <span className="text-sm text-gray-300 font-medium">{tool.name}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* ── Dev & Code — terminal card ── */}
+            <div
+              className="relative rounded-2xl overflow-hidden"
+              style={{ background: "#0f172a", boxShadow: "0 8px 40px rgba(0,0,0,0.18)" }}
+            >
+              <div className="relative z-10 p-6 md:p-8">
+                {/* Terminal top bar */}
+                <div className="flex items-center gap-1.5 mb-5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-red-500 opacity-80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-yellow-400 opacity-80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-green-500 opacity-80" />
+                  <span className="ml-3 text-[10px] font-mono text-gray-500 uppercase tracking-widest">03 · Dev & Code</span>
+                </div>
+
+                {/* Terminal prompt line */}
+                <p className="font-mono text-xs text-gray-500 mb-4">
+                  <span className="text-[#7C3AED]">~</span> <span className="text-green-400">I</span>
+                  <span className="text-gray-600">:</span>
+                  <span className="text-blue-400">can build what I design</span>
+                </p>
+
+                {/* Skill tokens */}
+                <div className="flex flex-wrap gap-2">
+                  {devSkills.map((skill) => (
+                    <span
+                      key={skill.name}
+                      className="font-mono text-xs px-3 py-1.5 rounded-md"
+                      style={{
+                        background: "rgba(255,255,255,0.05)",
+                        color: skill.color,
+                        border: `1px solid ${skill.color}22`,
+                      }}
+                    >
+                      {"<"}{skill.name}{"/>"}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
 
         <div className="border-t border-gray-100 mb-20 md:mb-24" />
@@ -178,7 +237,7 @@ export function SkillsTimeline() {
               How I <span className="text-gray-400">work</span>
             </h2>
           </div>
-          <p className="text-base text-gray-500 max-w-xs font-light leading-relaxed">
+          <p className="text-lg text-gray-500 max-w-xs font-light leading-relaxed">
             Most projects run 4 weeks. Here's what happens in each one.
           </p>
         </div>
@@ -197,10 +256,10 @@ export function SkillsTimeline() {
               }}
             >
               {/* Label tag — top right */}
-              <div className="flex justify-end mb-4">
+              <div className="flex justify-start mb-4">
                 <span
-                  className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded"
-                  style={{ backgroundColor: "rgba(0,0,0,0.10)", color: "rgba(0,0,0,0.55)" }}
+                  className="text-[10px] font-mono uppercase tracking-wider px-2 py-1 rounded-full"
+                  style={{ backgroundColor: "rgba(0,0,0,0.16)", color: "rgba(0,0,0,0.72)" }}
                 >
                   {step.label}
                 </span>
@@ -217,7 +276,7 @@ export function SkillsTimeline() {
               {/* Description — Caveat for handwritten feel */}
               <p
                 className="handwrite flex-1 leading-snug"
-                style={{ fontSize: "1.05rem", color: "rgba(0,0,0,0.65)" }}
+                style={{ fontSize: "1.2rem", color: "rgba(0,0,0,0.65)" }}
               >
                 {step.desc}
               </p>

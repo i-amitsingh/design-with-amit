@@ -166,10 +166,10 @@ export function UIShowcase() {
 
               {/* Always-visible label */}
               <div className="px-3 py-2.5 bg-white border-t border-gray-100">
-                <p className="text-[9px] font-mono uppercase tracking-widest mb-0.5" style={{ color: item.accentColor }}>
+                <p className="text-sm font-mono uppercase tracking-widest mb-0.5" style={{ color: item.accentColor }}>
                   {item.category}
                 </p>
-                <p className="text-xs font-semibold text-black leading-snug line-clamp-1">{item.title}</p>
+                <p className="text-lg font-semibold text-black leading-snug line-clamp-1">{item.title}</p>
               </div>
 
               {/* Hover tint */}
