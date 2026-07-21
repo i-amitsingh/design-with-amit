@@ -44,13 +44,12 @@ export function Hero() {
             <span className="text-base text-[#1e60ff] font-medium group-hover:text-white transition-colors duration-300">
               Open to new projects
             </span>
-            <ChevronDown size={15} className="text-[#1e60ff] group-hover:text-white transition-colors duration-300 group-hover:translate-y-0.5 transition-transform" />
           </a>
 
           {/* Greeting */}
           <div className="h-9 md:h-12 overflow-hidden mb-4 flex items-center justify-center">
             <p
-              className="text-xl md:text-3xl font-light text-gray-400 tracking-tight transition-opacity duration-200"
+              className="text-2xl md:text-3xl font-light text-gray-400 tracking-tight transition-opacity duration-200"
               style={{ opacity: visible ? 1 : 0 }}
             >
               {greetings[greetingIndex]},

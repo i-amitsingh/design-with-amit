@@ -199,9 +199,10 @@ export function SkillsTimeline() {
                 </div>
 
                 {/* Terminal prompt line */}
-                <p className="font-mono text-xs text-gray-500 mb-4">
-                  <span className="text-[#7C3AED]">~</span> <span className="text-green-400">I</span>
-                  <span className="text-gray-600">:</span>
+                <p className="font-mono text-md text-gray-500 mb-4">
+                  <span className="text-[#7C3AED]">~ </span>
+                  <span className="text-green-400">I</span>
+                  <span className="text-gray-600">: </span>
                   <span className="text-blue-400">can build what I design</span>
                 </p>
 

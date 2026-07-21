@@ -147,35 +147,82 @@ export function UIShowcase() {
           </p>
         </div>
 
-        {/* Grid — 2 cols on mobile, 3 on desktop */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-          {uiItems.map((item) => (
-            <div
-              key={item.id}
-              onClick={() => setSelected(item)}
-              className="group relative rounded-xl overflow-hidden cursor-pointer bg-white border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300"
-            >
-              {/* Image */}
-              <div className="w-full overflow-hidden bg-gray-50 aspect-[4/3]">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="w-full h-full object-cover object-top"
-                />
-              </div>
+        {/* Polaroid grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 py-6">
+          {uiItems.map((item, i) => {
+            const rotations = ["-2.2deg", "1.5deg", "-1deg", "2deg", "-1.5deg", "1.2deg", "-2deg", "0.8deg", "1.8deg", "-1.3deg", "2.2deg", "-0.7deg"];
+            const rot = rotations[i % rotations.length];
 
-              {/* Always-visible label */}
-              <div className="px-3 py-2.5 bg-white border-t border-gray-100">
-                <p className="text-sm font-mono uppercase tracking-widest mb-0.5" style={{ color: item.accentColor }}>
-                  {item.category}
-                </p>
-                <p className="text-lg font-semibold text-black leading-snug line-clamp-1">{item.title}</p>
-              </div>
+            return (
+              <div
+                key={item.id}
+                onClick={() => setSelected(item)}
+                className="group cursor-pointer transition-transform duration-300 hover:scale-[1.03] hover:z-10 relative"
+                style={{ transform: `rotate(${rot})` }}
+              >
+                {/* CSS red pushpin */}
+                <div
+                  className="absolute left-1/2 z-30"
+                  style={{
+                    top: "-10px",
+                    transform: "translateX(-50%)",
+                  }}
+                >
+                  <div style={{
+                    width: "22px",
+                    height: "22px",
+                    borderRadius: "50%",
+                    background: "radial-gradient(circle at 36% 30%, #ff9a9a 0%, #e53e3e 38%, #9b2c2c 72%, #7b1f1f 100%)",
+                    boxShadow: "0 4px 12px rgba(0,0,0,0.45), inset 0 -4px 8px rgba(0,0,0,0.25), inset 2px 3px 5px rgba(255,255,255,0.18)",
+                    position: "relative",
+                  }}>
+                    {/* Specular highlight */}
+                    <div style={{
+                      position: "absolute",
+                      top: "17%",
+                      left: "20%",
+                      width: "8px",
+                      height: "6px",
+                      borderRadius: "50%",
+                      background: "radial-gradient(ellipse, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.05) 100%)",
+                      transform: "rotate(-22deg)",
+                    }} />
+                  </div>
+                </div>
 
-              {/* Hover tint */}
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-200 pointer-events-none" />
-            </div>
-          ))}
+                {/* Polaroid frame */}
+                <div
+                  className="bg-white rounded-sm"
+                  style={{
+                    padding: "8px 8px 48px 8px",
+                    boxShadow: "2px 4px 16px rgba(0,0,0,0.12), 0 1px 3px rgba(0,0,0,0.06)",
+                  }}
+                >
+                  {/* Photo */}
+                  <div className="w-full aspect-[4/3] overflow-hidden bg-gray-100 rounded-sm">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+
+                  {/* Polaroid caption */}
+                  <div className="text-center mt-2 px-1">
+                    <p
+                      className="handwrite text-xs leading-none mb-0.5"
+                      style={{ color: item.accentColor }}
+                    >
+                      {item.category}
+                    </p>
+                    <p className="handwrite text-sm font-bold text-gray-700 leading-tight line-clamp-1">
+                      {item.title}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 

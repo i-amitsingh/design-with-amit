@@ -12,6 +12,7 @@ interface ExperienceItem {
   bullets: string[];
   logo: string;
   accentColor: string;
+  bgTint: string;
 }
 
 const experiences: ExperienceItem[] = [
@@ -29,6 +30,7 @@ const experiences: ExperienceItem[] = [
     ],
     logo: sophrosyneLogo,
     accentColor: "#3ED0BB",
+    bgTint: "#3ED0BB0A",
   },
   {
     title: "UX Designer",
@@ -45,6 +47,7 @@ const experiences: ExperienceItem[] = [
     ],
     logo: saarthiLogo,
     accentColor: "#D91F26",
+    bgTint: "#D91F260A",
   },
 ];
 
@@ -65,62 +68,105 @@ export function Experience() {
               Where I've <span className="text-gray-400">worked</span>
             </h2>
           </div>
-          <p className="text-base text-gray-500 max-w-xs font-light leading-relaxed">
-            Both roles were early-stage - I joined before the product existed and built it from scratch.
+          <p className="text-lg text-gray-500 max-w-xs font-light leading-relaxed">
+            Both roles were early-stage — I joined before the product existed and built it from scratch.
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-5">
           {experiences.map((exp, index) => (
             <div
               key={index}
-              style={{ "--accent": exp.accentColor } as React.CSSProperties}
-              className="relative bg-white border border-gray-100 rounded-2xl p-6 md:p-10"
+              className="relative rounded-2xl overflow-hidden"
+              style={{ background: exp.bgTint, border: `1px solid ${exp.accentColor}22` }}
             >
-              <div className="flex flex-col sm:flex-row gap-6 sm:gap-8 items-start">
+              {/* Left accent strip */}
+              <div
+                className="absolute left-0 top-0 bottom-0 w-1.5"
+                style={{ background: exp.accentColor }}
+              />
 
-                <div className="shrink-0">
-                  <div className="w-14 h-14 md:w-16 md:h-16 rounded-xl overflow-hidden bg-white border border-gray-100 p-2 shadow-sm">
-                    <img src={exp.logo} alt={exp.company} className="w-full h-full object-contain" />
-                  </div>
-                </div>
+              {/* Watermark logo */}
+              <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none select-none hidden md:block">
+                <img src={exp.logo} alt="" className="w-28 h-28 object-contain opacity-[0.06]" />
+              </div>
 
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
+              {/* Ruled lines background */}
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  backgroundImage: "repeating-linear-gradient(transparent, transparent 27px, rgba(0,0,0,0.03) 27px, rgba(0,0,0,0.03) 28px)",
+                  backgroundPositionY: "40px",
+                }}
+              />
+
+              <div className="relative z-10 p-6 md:p-10 pl-8 md:pl-12">
+
+                {/* Top row: logo + title + period */}
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-5">
+                  <div className="flex items-center gap-4">
+                    {/* Logo badge */}
+                    <div
+                      className="w-12 h-12 rounded-xl overflow-hidden bg-white shrink-0 p-1.5"
+                      style={{ boxShadow: `0 2px 12px ${exp.accentColor}30`, border: `1px solid ${exp.accentColor}20` }}
+                    >
+                      <img src={exp.logo} alt={exp.company} className="w-full h-full object-contain" />
+                    </div>
                     <div>
                       <h3 className="text-xl md:text-2xl font-semibold text-black tracking-tight">{exp.title}</h3>
                       <a
                         href={exp.companyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 mt-1 text-xs font-semibold uppercase tracking-[0.15em] hover:opacity-70 transition-opacity duration-200"
+                        className="inline-flex items-center gap-1 mt-0.5 text-xs font-semibold uppercase tracking-[0.15em] hover:opacity-70 transition-opacity"
                         style={{ color: exp.accentColor }}
                       >
-                        <span className="h-px w-4 opacity-40" style={{ backgroundColor: exp.accentColor }} />
                         {exp.company}
                         <ArrowUpRight size={10} />
                       </a>
                     </div>
-                    {exp.period && (
-                      <span className="inline-flex items-center w-fit whitespace-nowrap text-[10px] font-semibold uppercase tracking-widest text-gray-500 bg-gray-50 border border-gray-200 px-3 py-1.5 rounded-full">
-                        {exp.period}
-                      </span>
-                    )}
                   </div>
 
-                  <p className="text-gray-600 text-base font-light leading-relaxed mb-4 max-w-2xl">
-                    {exp.description}
-                  </p>
-
-                  <ul className="space-y-2">
-                    {exp.bullets.map((point, i) => (
-                      <li key={i} className="flex items-start gap-3 text-sm text-gray-500">
-                        <span className="mt-[7px] w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: exp.accentColor }} />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
+                  {/* Period — styled as a sticker badge */}
+                  {exp.period && (
+                    <div
+                      className="flex w-fit items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold tracking-widest uppercase shrink-0"
+                      style={{
+                        background: "white",
+                        color: exp.accentColor,
+                        border: `1.5px solid ${exp.accentColor}40`,
+                        boxShadow: `0 2px 8px ${exp.accentColor}20`,
+                        transform: "rotate(-0.8deg)",
+                      }}
+                    >
+                      <span
+                        className="w-1.5 h-1.5 rounded-full animate-pulse"
+                        style={{ background: exp.accentColor }}
+                      />
+                      {exp.period}
+                    </div>
+                  )}
                 </div>
+
+                {/* Description */}
+                <p className="text-gray-600 text-base font-light leading-relaxed mb-5 max-w-2xl">
+                  {exp.description}
+                </p>
+
+                {/* Bullets with handwritten checkmarks */}
+                <ul className="space-y-2.5">
+                  {exp.bullets.map((point, i) => (
+                    <li key={i} className="flex items-start gap-3 text-base text-gray-500">
+                      <span
+                        className="handwrite font-bold text-lg leading-none mt-0.5 shrink-0"
+                        style={{ color: exp.accentColor }}
+                      >
+                        ✓
+                      </span>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}
