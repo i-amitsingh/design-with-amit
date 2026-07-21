@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import React from "react";
 
 interface Skill { name: string; }
 interface SkillCategory {
@@ -38,28 +38,19 @@ export function SkillsTimeline() {
 
             <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
 
-                {/* ── SKILLS HEADER ── */}
+                {/* Skills Header */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
                     <div>
-                        <motion.p
-                            initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
-                            className="text-xs font-mono uppercase tracking-widest text-[#1e60ff] mb-4"
-                        >
+                        <p className="text-xs font-mono uppercase tracking-widest text-[#1e60ff] mb-4">
                             Skills & Tools
-                        </motion.p>
-                        <motion.h2
-                            initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-                            className="text-5xl md:text-7xl font-semibold text-black tracking-tighter leading-none"
-                        >
+                        </p>
+                        <h2 className="text-5xl md:text-7xl font-semibold text-black tracking-tighter leading-none">
                             Tech & {" "}<span className="text-gray-400">Toolbox</span>
-                        </motion.h2>
+                        </h2>
                     </div>
-                    <motion.p
-                        initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
-                        className="text-lg text-gray-500 max-w-xs font-light leading-relaxed"
-                    >
+                    <p className="text-lg text-gray-500 max-w-xs font-light leading-relaxed">
                         What I use day-to-day to research, design, and ship products.
-                    </motion.p>
+                    </p>
                 </div>
 
                 {/* Skill groups */}
@@ -74,12 +65,8 @@ export function SkillsTimeline() {
                     ];
                     return (
                         <div key={index} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-28">
-                            {groups.map((group, gi) => (
-                                <motion.div
-                                    key={group.title}
-                                    initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }} transition={{ delay: gi * 0.07 }}
-                                >
+                            {groups.map((group) => (
+                                <div key={group.title}>
                                     <h3 className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-4">
                                         {group.title}
                                     </h3>
@@ -93,7 +80,7 @@ export function SkillsTimeline() {
                                             </span>
                                         ))}
                                     </div>
-                                </motion.div>
+                                </div>
                             ))}
                         </div>
                     );
@@ -102,40 +89,27 @@ export function SkillsTimeline() {
                 {/* Divider */}
                 <div className="border-t border-gray-100 mb-28" />
 
-                {/* ── PROCESS HEADER ── */}
+                {/* Process Header */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
                     <div>
-                        <motion.p
-                            initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
-                            className="text-xs font-mono uppercase tracking-widest text-[#1e60ff] mb-4"
-                        >
+                        <p className="text-xs font-mono uppercase tracking-widest text-[#1e60ff] mb-4">
                             Process
-                        </motion.p>
-                        <motion.h2
-                            initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-                            className="text-5xl md:text-7xl font-semibold text-black tracking-tighter leading-none"
-                        >
+                        </p>
+                        <h2 className="text-5xl md:text-7xl font-semibold text-black tracking-tighter leading-none">
                             How I {" "}<span className="text-gray-400">work</span>
-                        </motion.h2>
+                        </h2>
                     </div>
-                    <motion.p
-                        initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
-                        className="text-lg text-gray-500 max-w-xs font-light leading-relaxed"
-                    >
+                    <p className="text-lg text-gray-500 max-w-xs font-light leading-relaxed">
                         A typical project runs 4 weeks. Here's how I think through every step.
-                    </motion.p>
+                    </p>
                 </div>
 
-                {/* ── PROCESS CARDS — horizontal step cards ── */}
+                {/* Process Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
                     {timeline.map((item, i) => (
-                        <motion.div
+                        <div
                             key={i}
-                            initial={{ opacity: 0, y: 24 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: i * 0.08 }}
-                            className="group relative bg-white border border-gray-100 rounded-[24px] p-6 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-400 overflow-hidden"
+                            className="group relative bg-white border border-gray-100 rounded-[24px] p-6 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.1)] transition-shadow duration-300 overflow-hidden"
                         >
                             {/* Accent top bar */}
                             <div
@@ -157,15 +131,8 @@ export function SkillsTimeline() {
                             </div>
 
                             {/* Title */}
-                            <h3
-                                className="text-lg font-semibold text-black tracking-tight mb-3 group-hover:transition-colors duration-300"
-                                style={{ color: undefined }}
-                            >
-                                <span className="group-hover:text-inherit transition-colors duration-300"
-                                    style={{ "--hover-color": item.color } as React.CSSProperties}
-                                >
-                                    {item.title}
-                                </span>
+                            <h3 className="text-lg font-semibold text-black tracking-tight mb-3">
+                                {item.title}
                             </h3>
 
                             {/* Description */}
@@ -188,12 +155,11 @@ export function SkillsTimeline() {
                                 ))}
                             </div>
 
-                            {/* Subtle bg tint on hover */}
                             <div
-                                className="absolute inset-0 opacity-0 group-hover:opacity-[0.03] transition-opacity duration-400 pointer-events-none rounded-[24px]"
+                                className="absolute inset-0 opacity-0 group-hover:opacity-[0.03] transition-opacity duration-300 pointer-events-none rounded-[24px]"
                                 style={{ backgroundColor: item.color }}
                             />
-                        </motion.div>
+                        </div>
                     ))}
                 </div>
 

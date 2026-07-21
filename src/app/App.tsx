@@ -7,7 +7,6 @@ import { Projects } from "./components/Projects";
 import { UIShowcase } from "./components/Uishowcase";
 import { SkillsTimeline } from "./components/Skillstimeline";
 import { Events } from "./components/Events";
-import { Testimonials } from "./components/Testimonials";
 import { Footer } from "./components/Footer";
 
 function HomePage() {
@@ -19,7 +18,6 @@ function HomePage() {
       <Projects />
       <UIShowcase />
       <SkillsTimeline />
-      <Testimonials />
       <Events />
       <Footer />
     </div>

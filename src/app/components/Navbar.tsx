@@ -23,7 +23,6 @@ export function Navbar() {
     { href: "#experience", label: "Experience" },
     { href: "#projects", label: "Projects" },
     { href: "#events", label: "Events" },
-    { href: "#testimonials", label: "Testimonials" },
   ];
 
   const scrollToSection = (e, href) => {

@@ -161,7 +161,7 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
               <img
                 src={project.image}
                 alt={project.title}
-                className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-[1.03]"
+                className="w-full h-full object-cover"
               />
               {/* Hover overlay */}
               <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6"

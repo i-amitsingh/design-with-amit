@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import { Users } from "lucide-react";
 
 const events = [
@@ -59,45 +58,27 @@ export function Events() {
         }}
       />
 
-      {/* Header — matches Testimonials pattern */}
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
           <div>
-            <motion.p
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="text-xs font-mono uppercase tracking-widest text-[#1e60ff] mb-4"
-            >
+            <p className="text-xs font-mono uppercase tracking-widest text-[#1e60ff] mb-4">
               Events
-            </motion.p>
-            <motion.h2
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-5xl md:text-7xl font-semibold text-black tracking-tighter leading-none"
-            >
+            </p>
+            <h2 className="text-5xl md:text-7xl font-semibold text-black tracking-tighter leading-none">
               Talks I've{" "}
               <span className="text-gray-400">organized</span>
-            </motion.h2>
+            </h2>
           </div>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-lg text-gray-500 max-w-xs font-light leading-relaxed"
-          >
+          <p className="text-lg text-gray-500 max-w-xs font-light leading-relaxed">
             Bringing designers, developers, and founders together to share what
             actually works.
-          </motion.p>
+          </p>
         </div>
       </div>
 
       {/* Marquee */}
       <div className="relative w-full overflow-hidden pb-4">
-
-        {/* Edge fades */}
         <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-gray-50 to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-gray-50 to-transparent z-10 pointer-events-none" />
 
@@ -110,7 +91,7 @@ export function Events() {
           {marqueeEvents.map((event, index) => (
             <div
               key={index}
-              className="group relative w-[320px] md:w-[420px] flex-shrink-0 bg-white p-3 rounded-[28px] border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-black/5 hover:-translate-y-1 transition-all duration-400 cursor-default"
+              className="group relative w-[320px] md:w-[420px] flex-shrink-0 bg-white p-3 rounded-[28px] border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-black/5 transition-shadow duration-300 cursor-default"
             >
               <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-gray-100">
                 <img
@@ -139,8 +120,7 @@ export function Events() {
                 </p>
               </div>
 
-              {/* Bottom accent — matches Testimonials */}
-              <div className="absolute bottom-0 left-8 right-8 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#1e60ff]/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute bottom-0 left-8 right-8 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#1e60ff]/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </div>
           ))}
         </div>

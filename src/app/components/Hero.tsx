@@ -1,6 +1,5 @@
 import { ArrowRight, CalendarDays } from "lucide-react";
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 
 const greetings = [
   "Hello",
@@ -40,33 +39,22 @@ export function Hero() {
         <div className="flex flex-col items-center text-center">
 
           {/* Availability badge */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-100 bg-gray-50/50 mb-8 md:mb-10"
-          >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-100 bg-gray-50/50 mb-8 md:mb-10">
             <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
             <span className="text-xs font-medium uppercase tracking-widest text-gray-500">
               Available for new projects
             </span>
-          </motion.div>
+          </div>
 
           {/* Greeting + Headline */}
           <div className="mb-6">
             <div className="h-10 md:h-14 overflow-hidden mb-3">
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={greetings[greetingIndex]}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.4 }}
-                  className="text-2xl md:text-4xl font-light text-gray-400 tracking-tight"
-                >
-                  {greetings[greetingIndex]},
-                </motion.p>
-              </AnimatePresence>
+              <p
+                key={greetings[greetingIndex]}
+                className="text-2xl md:text-4xl font-light text-gray-400 tracking-tight transition-opacity duration-300"
+              >
+                {greetings[greetingIndex]},
+              </p>
             </div>
 
             <h1 className="text-5xl md:text-7xl font-semibold text-black leading-[1.05] tracking-tighter max-w-4xl mx-auto">
@@ -75,33 +63,23 @@ export function Hero() {
             </h1>
           </div>
 
-          {/* Subheadline — short, client-focused */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="text-base md:text-lg text-gray-500 max-w-xl mb-4 font-light leading-relaxed"
-          >
+          {/* Subheadline */}
+          <p className="text-base md:text-lg text-gray-500 max-w-xl mb-4 font-light leading-relaxed">
             UX & UI design for startups and growing businesses — from first
             wireframe to a product your users actually enjoy.
-          </motion.p>
+          </p>
 
           {/* Trust line */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-xs uppercase tracking-widest text-gray-400 mb-10"
-          >
+          <p className="text-xs uppercase tracking-widest text-gray-400 mb-10">
             Trusted by 5+ clients across web & mobile
-          </motion.p>
+          </p>
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row items-center gap-4 mb-20">
             {/* Primary CTA */}
             <a
               href="#projects"
-              className="group relative px-10 py-4 text-black border border-black rounded-full overflow-hidden transition-all duration-500 ease-in-out active:scale-95 hover:border-[#1e60ff] hover:text-white flex items-center gap-3"
+              className="group relative px-10 py-4 text-black border border-black rounded-full overflow-hidden transition-all duration-300 active:scale-95 hover:border-[#1e60ff] hover:text-white flex items-center gap-3"
             >
               <span className="relative z-10 flex items-center gap-3 text-[10px] md:text-[11px] font-mono uppercase tracking-[0.2em]">
                 See My Work
@@ -110,7 +88,7 @@ export function Hero() {
                   className="transition-transform duration-300 group-hover:translate-x-1.5"
                 />
               </span>
-              <div className="absolute inset-0 bg-[#1e60ff] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out" />
+              <div className="absolute inset-0 bg-[#1e60ff] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out" />
             </a>
 
             {/* Secondary CTA */}
@@ -118,7 +96,7 @@ export function Hero() {
               href="https://cal.com/iamit7245/15min"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-10 py-4 rounded-full bg-gray-50 hover:bg-gray-100 transition-colors duration-300 text-[10px] md:text-[11px] font-mono uppercase tracking-[0.2em] text-gray-700"
+              className="flex items-center gap-2 px-10 py-4 rounded-full bg-gray-50 hover:bg-gray-100 transition-colors duration-200 text-[10px] md:text-[11px] font-mono uppercase tracking-[0.2em] text-gray-700"
             >
               <CalendarDays size={13} />
               Book a Call
