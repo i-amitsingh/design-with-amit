@@ -91,8 +91,8 @@ export function Navbar() {
 
           {/* Hire Me */}
           <a
-            href="mailto:amitmansingh2003@mail.com"
-            className="px-6 py-2.5 bg-black text-white text-[11px] font-mono uppercase tracking-widest rounded-full hover:bg-[#1e60ff] transition-all duration-300 active:scale-95"
+            href="mailto:amitmansingh2003@gmail.com"
+            className="px-7 py-3 bg-black text-white text-base rounded-full hover:bg-[#1e60ff] transition-all duration-300 active:scale-95"
           >
             Hire Me
           </a>
@@ -101,8 +101,8 @@ export function Navbar() {
         {/* Mobile Navigation */}
         <div className="flex lg:hidden items-center gap-3">
           <a
-            href="mailto:amitmansingh2003@mail.com"
-            className="px-5 py-2 bg-black text-white text-[10px] font-mono uppercase tracking-widest rounded-full active:scale-95"
+            href="mailto:amitmansingh2003@gmail.com"
+            className="px-5 py-2.5 bg-black text-white text-sm rounded-full hover:bg-[#1e60ff] transition-all duration-300 active:scale-95"
           >
             Hire Me
           </a>

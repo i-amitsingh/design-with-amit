@@ -13,10 +13,10 @@ function HomePage() {
   return (
     <div className="min-h-screen bg-white">
       <Hero />
+      <UIShowcase />
       <About />
       <Experience />
       <Projects />
-      <UIShowcase />
       <SkillsTimeline />
       <Events />
       <Footer />
