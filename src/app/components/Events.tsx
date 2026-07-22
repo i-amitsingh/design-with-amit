@@ -1,4 +1,5 @@
 import React from "react";
+import { Mic2 } from "lucide-react";
 
 const events = [
   {
@@ -9,6 +10,8 @@ const events = [
     image: "https://framerusercontent.com/images/rAKYsvVPZpOpiIe80DLwxUtYqME.png",
     tag: "Design",
     tagColor: "#1e60ff",
+    number: "01",
+    rotate: "-2deg",
   },
   {
     title: "Unlock the Frontend",
@@ -18,6 +21,8 @@ const events = [
     image: "https://framerusercontent.com/images/0z75vmS9zniXn3ev4CqLojNq8o.png",
     tag: "Development",
     tagColor: "#0D9488",
+    number: "02",
+    rotate: "1.5deg",
   },
   {
     title: "Talk about Design",
@@ -27,6 +32,8 @@ const events = [
     image: "https://framerusercontent.com/images/dWqV3887OQnuchLlSewN7LF0SSU.png?scale-down-to=1024",
     tag: "Branding",
     tagColor: "#7C3AED",
+    number: "03",
+    rotate: "-1deg",
   },
   {
     title: "Research on UX",
@@ -36,6 +43,8 @@ const events = [
     image: "https://framerusercontent.com/images/UV8wB54En5OzRRk4HZ9KXJb5so.png?scale-down-to=1024",
     tag: "Research",
     tagColor: "#D97706",
+    number: "04",
+    rotate: "1.8deg",
   },
 ];
 
@@ -50,7 +59,7 @@ export function Events() {
       <div className="max-w-6xl mx-auto px-5 lg:px-8 relative z-10">
 
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-14 gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-4">
           <div>
             <p className="text-xs font-mono uppercase tracking-widest text-[#1e60ff] mb-3">Events</p>
             <h2 className="text-4xl md:text-6xl font-semibold text-black tracking-tighter leading-none">
@@ -62,81 +71,85 @@ export function Events() {
           </p>
         </div>
 
-        {/* Grid: 1 large + 3 smaller OR responsive 2-col */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        {/* Single-row ticket grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-4 pb-4">
+          {events.map((event, i) => (
+            <div
+              key={i}
+              className="relative flex flex-col rounded-2xl overflow-hidden"
+              style={{
+                background: "white",
+                border: `1px solid ${event.tagColor}25`,
+                boxShadow: `0 6px 28px ${event.tagColor}10`,
+                transform: `rotate(${event.rotate})`,
+                transformOrigin: "center bottom",
+              }}
+            >
+              {/* Top accent strip */}
+              <div className="w-full h-1.5 shrink-0" style={{ background: event.tagColor }} />
 
-          {/* Featured — first event, larger */}
-          <div className="bg-white rounded-2xl overflow-hidden border border-gray-100 flex flex-col row-span-1 lg:row-span-2">
-            {/* Image */}
-            <div className="relative overflow-hidden" style={{ aspectRatio: "16/9" }}>
-              <img
-                src={events[0].image}
-                alt={events[0].title}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-            </div>
+              {/* Image */}
+              <div className="relative overflow-hidden" style={{ aspectRatio: "4/3" }}>
+                <img
+                  src={event.image}
+                  alt={event.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
-            {/* Content */}
-            <div className="p-6 flex flex-col flex-1 justify-between">
-              <div>
-                <h4 className="text-xl font-semibold text-black tracking-tight mb-2 leading-snug">
-                  {events[0].title}
+                {/* Number watermark */}
+                <div
+                  className="absolute bottom-2 right-3 font-mono font-bold leading-none select-none"
+                  style={{ fontSize: "2.5rem", color: "rgba(255,255,255,0.18)" }}
+                >
+                  {event.number}
+                </div>
+
+              </div>
+
+              {/* Perforation */}
+              <div className="relative flex items-center h-5 px-4">
+                <div
+                  className="w-full border-t-2 border-dashed"
+                  style={{ borderColor: `${event.tagColor}35` }}
+                />
+                <div className="absolute -left-3 w-6 h-6 rounded-full" style={{ background: "#f3f4f6" }} />
+                <div className="absolute -right-3 w-6 h-6 rounded-full" style={{ background: "#f3f4f6" }} />
+              </div>
+
+              {/* Ticket body */}
+              <div className="flex flex-col flex-1 p-4 pb-5">
+                <h4 className="text-base font-semibold text-black tracking-tight leading-snug mb-2">
+                  {event.title}
                 </h4>
-                <p className="text-base text-gray-500 font-light leading-relaxed">
-                  {events[0].description}
+                <p className="text-sm text-gray-500 font-light leading-relaxed flex-1 mb-4 line-clamp-3">
+                  {event.description}
                 </p>
-              </div>
 
-              {/* Speaker */}
-              <div className="mt-6 pt-5 border-t border-gray-100">
-                <p className="text-base font-semibold text-black leading-none">{events[0].speaker}</p>
-                <p className="text-sm text-gray-400 mt-0.5">{events[0].role}</p>
+                {/* Speaker badge */}
+                <div
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl mt-auto"
+                  style={{
+                    background: `${event.tagColor}0D`,
+                    border: `1px solid ${event.tagColor}22`,
+                  }}
+                >
+                  <div
+                    className="w-6 h-6 rounded-full flex items-center justify-center shrink-0"
+                    style={{ background: event.tagColor }}
+                  >
+                    <Mic2 size={11} color="white" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-black leading-none truncate">{event.speaker}</p>
+                    <p className="text-[10px] mt-0.5 truncate" style={{ color: event.tagColor }}>{event.role}</p>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-
-          {/* Remaining 3 events — compact horizontal cards */}
-          <div className="flex flex-col gap-5">
-            {events.slice(1).map((event, i) => (
-              <div
-                key={i}
-                className="bg-white rounded-2xl overflow-hidden border border-gray-100 flex flex-row"
-              >
-                {/* Thumbnail */}
-                <div className="relative shrink-0 w-28 sm:w-36 overflow-hidden">
-                  <img
-                    src={event.image}
-                    alt={event.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent to-black/10" />
-                </div>
-
-                {/* Content */}
-                <div className="flex flex-col justify-between p-4 flex-1 min-w-0">
-                  <div>
-                    <h4 className="text-base font-semibold text-black tracking-tight leading-snug mb-1">
-                      {event.title}
-                    </h4>
-                    <p className="text-sm text-gray-500 font-light leading-relaxed line-clamp-2">
-                      {event.description}
-                    </p>
-                  </div>
-
-                  {/* Speaker */}
-                  <div className="mt-3 pt-3 border-t border-gray-100">
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-black leading-none truncate">{event.speaker}</p>
-                      <p className="text-xs text-gray-400 mt-0.5 truncate">{event.role}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
+          ))}
         </div>
+
       </div>
     </section>
   );
