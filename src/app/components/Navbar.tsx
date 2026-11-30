@@ -1,17 +1,17 @@
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useState } from 'react';
 
-type Theme = "light" | "dark";
-const themeKey = "portfolio-theme";
+type Theme = 'light' | 'dark';
+const themeKey = 'portfolio-theme';
 
 function getInitialTheme(): Theme {
   try {
     const saved = localStorage.getItem(themeKey);
-    if (saved === "light" || saved === "dark") return saved;
+    if (saved === 'light' || saved === 'dark') return saved;
   } catch {
     // The system preference still works when storage is disabled.
   }
 
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
 export function Navbar() {
@@ -30,21 +30,39 @@ export function Navbar() {
     }
   }
 
-  const nextTheme = theme === "light" ? "dark" : "light";
+  const nextTheme = theme === 'light' ? 'dark' : 'light';
   const toggleLabel = `Switch to ${nextTheme} mode`;
 
   return (
     <header className="container site-header">
-      <a className="wordmark" href="/#home">Amit Singh</a>
+      <a className="wordmark" href="/#home">
+        Amit Singh
+      </a>
       <div className="header-controls">
         <nav aria-label="Main navigation">
-          <a href="/#projects">Works</a>
           <a href="/#about">About</a>
+          <a href="/#projects">Works</a>
           <a href="/#experience">Experience</a>
         </nav>
-        <button className="theme-switch" type="button" aria-label={toggleLabel} title={toggleLabel} onClick={() => selectTheme(nextTheme)}>
-          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-            {nextTheme === "light" ? (
+        <button
+          className="theme-switch"
+          type="button"
+          aria-label={toggleLabel}
+          title={toggleLabel}
+          onClick={() => selectTheme(nextTheme)}
+        >
+          <svg
+            aria-hidden="true"
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            {nextTheme === 'light' ? (
               <>
                 <circle cx="12" cy="12" r="4" />
                 <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42" />
