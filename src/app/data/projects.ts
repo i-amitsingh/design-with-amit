@@ -1,7 +1,23 @@
 import booklyThumbnail from "../../assets/booklyThumbnail.png";
 import sehatSetuThumbnail from "../../assets/sehatSetuThumbnail.png";
 
-export const projects = [
+export type Project = {
+  slug: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  codeLinks?: { label: string; url: string }[];
+  sections: {
+    title: string;
+    text?: string;
+    items?: string[];
+    gallery?: { name: string; count: number };
+  }[];
+};
+
+export const projects: Project[] = [
   {
     slug: "bookly",
     title: "Bookly",
@@ -83,4 +99,109 @@ export const projects = [
   },
 ];
 
-export type Project = (typeof projects)[number];
+export const technicalProjects: Project[] = [
+  {
+    slug: "lumi-gpt",
+    title: "Lumi GPT",
+    subtitle: "Full-stack AI chat with streaming responses",
+    description: "A chat workspace where users can choose a model, watch responses arrive as they’re generated, and return to saved conversations.",
+    codeLinks: [
+      { label: "Frontend source", url: "https://github.com/i-amitsingh/lumi-client" },
+      { label: "Backend source", url: "https://github.com/i-amitsingh/lumi-server" },
+    ],
+    sections: [
+      {
+        title: "Project overview",
+        text: "The core workflow is to send a prompt, see a reply without waiting for the entire response, and pick up the thread later. That requires three pieces: a React client for composing and displaying messages, an Express API to manage sessions and call OpenRouter, and MongoDB for accounts and conversation history.",
+      },
+      {
+        title: "Setting up the frontend and backend",
+        text: "The client and server live in separate repositories. Each has an npm dev script. The server needs a MongoDB connection, a session signing secret, and an OpenRouter API key. The client uses Vite’s local API proxy or its configured API URL. It gets the available models from the server and uses the current-user endpoint to restore a session after page reload.",
+      },
+      {
+        title: "How the data is organized",
+        text: "A User record stores account details and the preferred model. A Conversation record belongs to one user and contains a title, the conversation model, and ordered messages with user or assistant roles. The sidebar loads conversation summaries first. Selecting a thread fetches its message history.",
+      },
+      {
+        title: "The chat experience",
+        text: "After signing in, a user can start a chat, select a model, or reopen a previous conversation from the sidebar. The first prompt becomes the basis for the conversation title. The React client displays answers as they arrive and renders Markdown, including syntax-highlighted code blocks. Users can delete a conversation and save a preferred model in their profile.",
+      },
+      {
+        title: "How one message travels through the stack",
+        items: [
+          "On the first send, the React client creates a conversation. It shows the user’s message and an empty assistant message immediately.",
+          "The Express API looks up the conversation under the signed-in user, saves the prompt, and sends the conversation history and selected model to OpenRouter.",
+          "The server relays reply fragments as server-sent events. The browser reads the stream incrementally and updates the same assistant message as text arrives.",
+          "Once generation finishes, the server saves the completed reply in MongoDB so it can be loaded when the user reopens the conversation.",
+        ],
+      },
+      {
+        title: "Accounts and conversation history",
+        text: "React Router separates the public login and signup screens from the protected chat workspace. The API uses cookie-based authentication and scopes conversation reads, updates, deletion, and message sending to the signed-in user.",
+      },
+      {
+        title: "An end-to-end walkthrough",
+        text: "Sign up, choose a model, and send a first prompt such as “Explain how a cache works.” Watch for the reply to appear incrementally. Then ask a follow-up like “When does it become stale?” That second request sends the prior messages to OpenRouter as context. Reload the page and reopen the thread to check that both turns were saved. Finally, delete the conversation and confirm it disappears from the sidebar.",
+      },
+      {
+        title: "Current limitation",
+        text: "The client creates an abort controller for Stop, but the request helper doesn’t receive its signal. As a result, pressing Stop resets the client’s streaming state while the request may continue.",
+      },
+    ],
+  },
+  {
+    slug: "devtinder",
+    title: "DevTinder",
+    subtitle: "Full-stack developer discovery and connections",
+    description: "A networking app where developers set up a profile, discover peers, and connect when a recipient accepts their request.",
+    codeLinks: [
+      { label: "Frontend source", url: "https://github.com/i-amitsingh/DevTinderBE/tree/main/FE" },
+      { label: "Backend source", url: "https://github.com/i-amitsingh/DevTinderBE/tree/main/BE" },
+    ],
+    sections: [
+      {
+        title: "Project overview",
+        text: "The smallest useful version of DevTinder needs profiles, discovery, and mutual consent. Two people can browse and express interest independently, but a connection appears only after a recipient accepts an incoming request. The app stores that workflow explicitly so the feed, inbox, and connections list can each show the right state.",
+      },
+      {
+        title: "Setting up the frontend and backend",
+        text: "The repository keeps the Vite frontend in FE and the Express API in BE. Install dependencies and run the npm dev script in each directory. The API reads its MongoDB connection string and signing secret from environment variables. The development client points to the API on localhost port 3000.",
+      },
+      {
+        title: "How the data is organized",
+        text: "MongoDB holds two main records. User stores account and profile fields such as name, photo, bio, and skills. ConnectionRequest stores the sender, the recipient, and the current decision. A pending incoming request and a mutual connection are two views of that same record at different stages.",
+      },
+      {
+        title: "The discovery workflow",
+        text: "Users sign up, edit their developer profile, and browse one profile card at a time. They can express interest or skip a card. The recipient sees incoming requests in a separate view and can accept or reject them. An accepted request appears in both users’ connections.",
+      },
+      {
+        title: "Frontend",
+        text: "The React and TypeScript frontend uses React Router for the feed, profile, requests, and connections pages. Redux Toolkit stores account, feed, request, and connection state in separate slices. Axios calls the backend. The feed advances after the server confirms a decision, and profile editing updates the signed-in user state after the save returns.",
+      },
+      {
+        title: "Backend and request lifecycle",
+        items: [
+          "Express and Mongoose handle account and profile operations and persist users and connection requests in MongoDB.",
+          "The feed excludes the signed-in developer and anyone already linked to them by a request record, including skipped profiles. The backend supports page and limit parameters.",
+          "A request stores the sender, recipient, and status. A recipient can move an interested request to accepted or rejected. The connections query treats accepted requests as mutual and returns the other developer’s profile.",
+        ],
+      },
+      {
+        title: "An end-to-end walkthrough",
+        items: [
+          "Create two accounts and add distinct bios and skills. The frontend saves a profile through the API and updates its account state from the response.",
+          "Sign in as the first developer, find the second developer in the feed, and send interest. Express writes an interested request, then the card is removed from the frontend feed after confirmation.",
+          "Sign in as the second developer and open Requests. The API returns incoming interested requests and the sender details needed for each card. Accept the request to update the record.",
+          "Open Connections from both accounts. Each should see the other person. Repeat with a fresh pair and reject the request to verify that it leaves the inbox without creating a connection.",
+        ],
+      },
+      {
+        title: "Current limitation",
+        text: "The API supports pagination, but the client loads a single batch before showing its empty state. The feed can therefore show an empty state after the first batch even when the server has more profiles.",
+      },
+    ],
+  },
+];
+
+export const allProjects = [...projects, ...technicalProjects];

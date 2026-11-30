@@ -1,17 +1,28 @@
 import type { Project } from "../data/projects";
 
 export function CaseStudy({ project }: { project: Project }) {
-  const { slug, title, subtitle, description, image, imageAlt, sections } = project;
+  const { slug, title, subtitle, description, image, imageAlt, codeLinks, sections } = project;
+
+  const backLink = codeLinks ? "/#technical-projects" : "/#projects";
+
+  const backLabel = codeLinks ? "Back to technical projects" : "Back to work";
 
   return (
     <article className="study">
-      <a className="text-link" href="/#projects">← Back to work</a>
+      <a className="text-link" href={backLink}>← {backLabel}</a>
       <header className="study-intro">
         <h1>{title}</h1>
         <p className="study-subtitle">{subtitle}</p>
         <p>{description}</p>
+        {codeLinks && (
+          <div className="study-source-links">
+            {codeLinks.map(({ label, url }) => (
+              <a className="text-link" key={url} href={url}>{label} <span aria-hidden="true">↗</span></a>
+            ))}
+          </div>
+        )}
       </header>
-      <img className="study-cover" src={image} alt={imageAlt} />
+      {image && <img className="study-cover" src={image} alt={imageAlt} />}
       {sections.map(({ title: heading, text, items, gallery }) => (
         <section className="study-section" key={heading}>
           <h2>{heading}</h2>
@@ -32,7 +43,7 @@ export function CaseStudy({ project }: { project: Project }) {
           )}
         </section>
       ))}
-      <a className="text-link" href="/#projects">← Back to work</a>
+      <a className="text-link" href={backLink}>← {backLabel}</a>
     </article>
   );
 }

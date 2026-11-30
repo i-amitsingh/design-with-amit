@@ -7,11 +7,11 @@ import { Hero } from "./components/Hero";
 import { Navbar } from "./components/Navbar";
 import { Projects } from "./components/Projects";
 
-import { projects } from "./data/projects";
+import { allProjects } from "./data/projects";
 
 export default function App() {
   const path = window.location.pathname.replace(/\/$/, "");
-  const project = projects.find(({ slug }) => path === `/works/${slug}`);
+  const project = allProjects.find(({ slug }) => path === `/works/${slug}`);
 
   useLayoutEffect(() => {
     if (project) document.title = `${project.title} | Amit Singh`;
