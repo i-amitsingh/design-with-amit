@@ -1,134 +1,67 @@
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Patrick+Hand&family=Playpen+Sans:wght@100..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import "lenis/dist/lenis.css";
 @import "./fonts.css";
 @import "./tailwind.css";
 @import "./theme.css";
 
-/* Handwritten feel throughout — Caveat as primary content font */
-h1, h2, h3, h4, h5, p, li, a:not(.font-mono) {
-  font-family: 'Patrick Hand', cursive;
+/* Lenis smooth scrolling styles */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Professional modern typography for Technical Product Manager portfolio */
+body, h1, h2, h3, h4, h5, h6, p, li, a, button, input {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Silky transition easing inspired by Fulltrack.ai */
+:root {
+  --ease-fulltrack: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.transition-silky {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-duration: 400ms;
 }
 
 .logo {
-  font-family: 'Patrick Hand', cursive;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
 }
 
 .handwrite {
   font-family: 'Caveat', cursive;
 }
 
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-.animate-marquee {
-  animation: marquee 40s linear infinite;
-}
-
-@media (min-width: 768px) {
-  .marquee-mask {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 15%,
-      black 85%,
-      transparent
-    );
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 15%,
-      black 85%,
-      transparent
-    );
-  }
-}
-
-.highlight-primary {
-  @apply font-semibold text-black border-b-2 border-blue-400;
-}
-
-.highlight-soft {
-  @apply font-semibold text-black bg-blue-100 px-1 rounded;
-}
-
-.highlight-strong {
-  @apply font-semibold text-blue-600 underline underline-offset-4;
-}
-
-.notion {
-  --notion-font: "Inter", sans-serif !important;
-  font-size: 18px !important;
-  line-height: 1.6 !important;
-}
-
-.notion-header {
-  display: none !important;
-}
-
-.notion-custom-wrapper .notion-page {
-  width: 100% !important;
-  max-width: 900px !important;
-  box-sizing: border-box !important;
-  padding: 2rem 32px !important;
-  margin: 0 auto !important;
-}
-
-.notion-title {
-  font-weight: 700 !important;
-  letter-spacing: -0.05em !important;
-  font-size: 3.5rem !important;
-  line-height: 1.1 !important;
-}
-
-.notion-asset-wrapper {
-  max-width: 100% !important;
-  border-radius: 16px !important;
-  overflow: hidden !important;
-}
-.notion-asset-wrapper img {
-  width: 100% !important;
-  object-fit: cover !important;
-}
-
-@media (max-width: 768px) {
-  .notion {
-    font-size: 16px !important;
-  }
-
-  .notion-custom-wrapper .notion-page {
-    padding: 1.5rem 16px !important;
-    overflow-x: hidden !important;
-  }
-
-  .notion-title {
-    font-size: 2.25rem !important;
-    line-height: 1.15 !important;
-    margin-bottom: 1.25rem !important;
-  }
-
-  .notion-callout,
-  .notion-quote {
-    padding: 1rem !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-  }
-}
-
-/* Sticky note — real Post-it paper look */
+/* Sticky note — Post-it paper look */
 .sticky-note {
   position: relative;
   border-radius: 2px;
   box-shadow:
-    2px 3px 6px rgba(0, 0, 0, 0.18),
-    4px 8px 20px rgba(0, 0, 0, 0.12),
-    0 1px 2px rgba(0, 0, 0, 0.10);
+    2px 3px 6px rgba(0, 0, 0, 0.12),
+    4px 8px 20px rgba(0, 0, 0, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
 .sticky-note::after {
@@ -141,17 +74,4 @@ h1, h2, h3, h4, h5, p, li, a:not(.font-mono) {
   background: rgba(0,0,0,0.06);
   border-radius: 2px 2px 0 0;
   pointer-events: none;
-}
-
-.handwrite {
-  font-family: "Caveat", cursive;
-}
-
-@keyframes shine {
-  0% {
-    background-position: 200% center;
-  }
-  100% {
-    background-position: -200% center;
-  }
 }

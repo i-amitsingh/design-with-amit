@@ -1,218 +1,186 @@
 import React from "react";
-import { Search, PenTool, Layout, Layers, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
 import booklyThumbnail from "@/assets/booklyThumbnail.png";
 import sehatsetuThumbnail from "@/assets/sehatSetuThumbnail.png";
 
-interface Tool { name: string; icon: React.ReactNode; }
+const EASE = [0.16, 1, 0.3, 1];
+
 interface Project {
-  id: string; title: string; tagline: string; summary: string;
-  category: string; image: string; link: string;
-  accentColor: string; noteColor: string; tools: Tool[];
+  id: string;
+  title: string;
+  tagline: string;
+  summary: string;
+  category: string;
+  image: string;
+  link: string;
+  accentColor: string;
+  tools: string[];
+  highlights: string[];
 }
 
 export const projects: Project[] = [
   {
     id: "Bookly",
     title: "Bookly",
-    tagline: "Helping young readers build a daily reading habit",
-    summary: "Many people want to read more but struggle to stay consistent. I designed Bookly to fit reading into short, everyday moments - no pressure, no distractions, just progress.",
-    category: "Mobile App · Product Design",
+    tagline: "Helping people build a daily reading habit without pressure",
+    summary:
+      "Many people want to read more but struggle to stay consistent. Designed Bookly to fit micro-reading into short everyday moments — low pressure, no clutter, just progress.",
+    category: "Mobile App · Case Study",
     image: booklyThumbnail,
     link: "https://www.notion.so/Bookly-UX-Case-Study-3526a88bfb9580e2a3aace7fa75a5f7a?source=copy_link",
-    accentColor: "#0D9488",
-    noteColor: "#A8E6A0",
-    tools: [
-      { name: "User Research", icon: <Search size={15} /> },
-      { name: "Figma", icon: <PenTool size={15} /> },
-      { name: "Wireframing", icon: <Layout size={15} /> },
-      { name: "Prototyping", icon: <Layers size={15} /> },
+    accentColor: "#1e60ff",
+    tools: ["User Research", "Wireframing", "Figma", "Interactive Prototyping"],
+    highlights: [
+      "Conducted 25+ qualitative user interviews to identify why habit-building apps fail.",
+      "Designed frictionless daily check-ins and non-punitive progress visualization.",
+      "Built complete high-fidelity interactive prototype in Figma.",
     ],
   },
   {
     id: "SehatSetu",
     title: "SehatSetu",
-    tagline: "One place for all your family's health records",
-    summary: "Health documents in India are scattered across hospitals, apps, and paper files. I designed SehatSetu so families can store, find, and share records easily - without the chaos.",
-    category: "Mobile App · HealthTech",
+    tagline: "One organized place for your family's health records",
+    summary:
+      "Medical records in India are scattered across paper files, WhatsApp photos, and hospital portals. Designed a centralized vault so families can store, find, and share records in seconds.",
+    category: "HealthTech · Case Study",
     image: sehatsetuThumbnail,
     link: "https://mini-snowshoe-f7b.notion.site/SehatSetu-Health-Records-Management-App-2ba6a88bfb95809b9296ecafc610af12",
-    accentColor: "#1e60ff",
-    noteColor: "#7DD8F8",
-    tools: [
-      { name: "User Research", icon: <Search size={15} /> },
-      { name: "Figma", icon: <PenTool size={15} /> },
-      { name: "Wireframing", icon: <Layout size={15} /> },
-      { name: "Prototyping", icon: <Layers size={15} /> },
+    accentColor: "#0284C7",
+    tools: ["Information Architecture", "Figma Prototypes", "User Interviews", "Accessibility"],
+    highlights: [
+      "Designed secure emergency share links and QR profiles for rapid hospital admissions.",
+      "Created high-contrast, large-touch-target layouts tailored for elderly family members.",
+      "Structured categorized document vaults (prescriptions, lab tests, scans, discharge summaries).",
     ],
   },
 ];
 
 const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
   const isEven = index % 2 === 0;
-  const imgRotation = isEven ? "-2.5deg" : "2deg";
 
   return (
-    <a href={project.link} target="_blank" rel="noopener noreferrer" className="block group">
-      <div
-        className="relative w-full rounded-2xl overflow-hidden py-8 px-16 md:py-10 md:px-16 lg:py-14 lg:px-16 flex flex-col lg:flex-row gap-10 lg:gap-14 items-center"
-        style={{
-          background: "#fafaf8",
-          border: "1px solid #e8e8e4",
-          boxShadow: "0 8px 40px rgba(0,0,0,0.05)",
-        }}
-      >
-        {/* Notebook ruled lines */}
-        <div
-          className="absolute inset-0 pointer-events-none rounded-2xl"
-          style={{
-            backgroundImage: "repeating-linear-gradient(transparent, transparent 31px, #e8e4d9 31px, #e8e4d9 32px)",
-            backgroundPositionY: "52px",
-            opacity: 0.45,
-          }}
-        />
-        {/* Left margin line */}
-        <div
-          className="absolute left-12 top-0 bottom-0 w-px pointer-events-none"
-          style={{ background: "#f0a0a0", opacity: 0.35 }}
-        />
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.8, delay: index * 0.1, ease: EASE }}
+      className="relative w-full rounded-2xl overflow-hidden bg-white dark:bg-gray-900/80 border border-gray-200/80 dark:border-gray-800 p-6 sm:p-8 lg:p-10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-xl dark:hover:border-gray-700 group"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
 
-        {/* Text side */}
-        <div className={`relative z-10 w-full lg:w-[44%] flex flex-col justify-center ${!isEven ? "lg:order-2" : ""}`}>
-          <p className="text-xs font-mono uppercase tracking-widest mb-3" style={{ color: project.accentColor }}>
-            {project.category}
-          </p>
-          <h3 className="text-3xl md:text-4xl font-semibold text-black mb-2 leading-tight tracking-tighter">
+        {/* Text Details */}
+        <div className={`lg:col-span-7 flex flex-col justify-center ${!isEven ? "lg:order-2" : ""}`}>
+          <div className="flex items-center gap-2 mb-2.5">
+            <span
+              className="text-xs font-mono font-medium uppercase tracking-wider px-2.5 py-0.5 rounded-full"
+              style={{
+                backgroundColor: `${project.accentColor}12`,
+                color: project.accentColor,
+              }}
+            >
+              {project.category}
+            </span>
+          </div>
+
+          <h3 className="text-xl sm:text-2xl font-bold text-gray-950 dark:text-white mb-1.5 tracking-tight">
             {project.title}
           </h3>
-          <p className="text-md font-medium text-gray-700 mb-3">{project.tagline}</p>
-          <p className="text-lg text-gray-500 leading-relaxed font-light mb-6 max-w-md">{project.summary}</p>
+          <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+            {project.tagline}
+          </p>
+          <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed font-normal mb-4">
+            {project.summary}
+          </p>
 
-          <div className="flex flex-wrap gap-2 mb-8">
+          {/* Key Product Highlights */}
+          <ul className="space-y-1.5 mb-5">
+            {project.highlights.map((highlight, hIdx) => (
+              <li key={hIdx} className="flex items-start gap-2 text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                <span
+                  className="mt-1 w-1.5 h-1.5 rounded-full shrink-0"
+                  style={{ background: project.accentColor }}
+                />
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
+
+          {/* Tool Chips */}
+          <div className="flex flex-wrap gap-1.5 mb-6">
             {project.tools.map((tool, i) => (
               <span
                 key={i}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 bg-white text-sm text-gray-600 font-medium"
-                style={{ boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}
+                className="px-2.5 py-1 rounded-md text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 font-mono"
               >
-                <span style={{ color: project.accentColor }}>{tool.icon}</span>
-                {tool.name}
+                {tool}
               </span>
             ))}
           </div>
 
-          <span
-            className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-black border-b border-black pb-0.5 w-fit transition-opacity group-hover:opacity-60"
+          {/* Link Action */}
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-black dark:text-white hover:text-[#1e60ff] dark:hover:text-blue-400 transition-colors w-fit group-hover:translate-x-0.5 duration-150"
           >
-            Read Case Study
-            <ArrowUpRight size={12} />
-          </span>
+            <span>Read Case Study</span>
+            <ArrowUpRight size={14} className="text-[#1e60ff] dark:text-blue-400" />
+          </a>
         </div>
 
-        {/* Sticky-note image side */}
-        <div className={`relative z-10 w-full lg:w-[56%] flex items-center justify-center py-6 ${!isEven ? "lg:order-1" : ""}`}>
-
-          {/* Shadow note behind — offset */}
-          <div
-            className="absolute"
+        {/* Visual Preview */}
+        <div className={`lg:col-span-5 flex items-center justify-center ${!isEven ? "lg:order-1" : ""}`}>
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block w-full relative rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700/80 shadow-2xs group-hover:opacity-95 transition-opacity"
             style={{
-              width: "85%",
-              aspectRatio: "4/3",
-              background: project.noteColor,
-              borderRadius: "4px",
-              transform: `rotate(${isEven ? "3.5deg" : "-3deg"}) translateY(8px)`,
-              opacity: 0.55,
-            }}
-          />
-
-          {/* Main sticky note / polaroid */}
-          <div
-            className="relative transition-transform duration-300 group-hover:scale-[1.02]"
-            style={{
-              width: "85%",
-              transform: `rotate(${imgRotation})`,
+              aspectRatio: "16/10",
+              background: "#f8fafc",
             }}
           >
-            {/* Realistic pushpin */}
-            <div
-              className="absolute left-1/2 z-30"
-              style={{ top: "-15px", transform: "translateX(-50%)" }}
-            >
-              <div style={{
-                width: "30px",
-                height: "30px",
-                borderRadius: "50%",
-                background: "radial-gradient(circle at 36% 30%, #ff9a9a 0%, #e53e3e 38%, #9b2c2c 72%, #7b1f1f 100%)",
-                boxShadow: "0 4px 12px rgba(0,0,0,0.45), inset 0 -4px 8px rgba(0,0,0,0.25), inset 2px 3px 5px rgba(255,255,255,0.18)",
-                position: "relative",
-              }}>
-                <div style={{
-                  position: "absolute",
-                  top: "17%",
-                  left: "20%",
-                  width: "10px",
-                  height: "8px",
-                  borderRadius: "50%",
-                  background: "radial-gradient(ellipse, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.05) 100%)",
-                  transform: "rotate(-22deg)",
-                }} />
-              </div>
-            </div>
-
-            {/* Photo frame */}
-            <div
-              className="bg-white rounded-sm overflow-hidden"
-              style={{
-                padding: "8px 8px 44px 8px",
-                boxShadow: "3px 6px 24px rgba(0,0,0,0.14), 0 1px 4px rgba(0,0,0,0.08)",
-              }}
-            >
-              <div className="w-full aspect-[4/3] overflow-hidden bg-gray-100 rounded-sm">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* Handwritten caption */}
-              <div className="text-center pt-2 pb-1 px-2">
-                <p
-                  className="handwrite font-bold text-gray-700"
-                  style={{ fontSize: "1.1rem" }}
-                >
-                  {project.title}
-                </p>
-                <p
-                  className="handwrite text-gray-400"
-                  style={{ fontSize: "0.85rem" }}
-                >
-                  {project.category}
-                </p>
-              </div>
-            </div>
-          </div>
+            <img
+              src={project.image}
+              alt={project.title}
+              className="w-full h-full object-cover object-top"
+            />
+          </a>
         </div>
+
       </div>
-    </a>
+    </motion.div>
   );
 };
 
 export function Projects() {
   return (
-    <section id="projects" className="py-20 md:py-28 bg-white">
-      <div className="max-w-6xl mx-auto px-5 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-14 gap-4">
+    <section id="projects" className="py-20 md:py-28 bg-gray-50/50 dark:bg-gray-950/60 border-y border-gray-100 dark:border-gray-800/80 transition-colors duration-300">
+      <div className="max-w-5xl mx-auto px-5 lg:px-8">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.8, ease: EASE }}
+          className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-4"
+        >
           <div>
-            <p className="text-xs font-mono uppercase tracking-widest text-[#1e60ff] mb-3">Case Studies</p>
-            <h2 className="text-4xl md:text-6xl font-semibold text-black tracking-tighter leading-none">
-              Selected <span className="text-gray-400">Work</span>
+            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#1e60ff] dark:text-blue-400 mb-3 block">
+              Case Studies
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-950 dark:text-white tracking-tight leading-none">
+              Selected <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1e60ff] to-purple-600 dark:from-blue-400 dark:to-purple-400">Work.</span>
             </h2>
           </div>
-          <p className="text-lg text-gray-500 max-w-xs font-light leading-relaxed">
-            Two projects where I went deep - from research to final handoff.
+          <p className="text-sm text-gray-500 dark:text-gray-400 max-w-xs font-normal leading-relaxed">
+            A few projects where I took ownership from user discovery to production handoff.
           </p>
-        </div>
+        </motion.div>
 
+        {/* Project Cards List */}
         <div className="flex flex-col gap-6">
           {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
