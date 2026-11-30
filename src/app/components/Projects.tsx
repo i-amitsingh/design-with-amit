@@ -28,8 +28,8 @@ function ProjectGrid({
           <div className="project-content">
             <h3>{title}</h3>
             <p>{description}</p>
-            <a className="text-link" href={`/works/${slug}`} target="_blank" rel="noopener" aria-label={`${linkLabel} for ${title} (opens in a new tab)`}>
-              {linkLabel} <span aria-hidden="true">↗</span>
+            <a className="text-link" href={`/works/${slug}`} aria-label={`${linkLabel} for ${title}`}>
+              {linkLabel} <span aria-hidden="true">→</span>
             </a>
           </div>
         </article>
