@@ -3,13 +3,9 @@ import type { Project } from "../data/projects";
 export function CaseStudy({ project }: { project: Project }) {
   const { slug, title, subtitle, description, image, imageAlt, codeLinks, sections } = project;
 
-  const backLink = codeLinks ? "/#technical-projects" : "/#projects";
-
-  const backLabel = codeLinks ? "Back to technical projects" : "Back to work";
-
   return (
     <article className="study">
-      <a className="text-link" href={backLink}>← {backLabel}</a>
+      <a className="text-link" href="/#projects">← Back to work</a>
       <header className="study-intro">
         <h1>{title}</h1>
         <p className="study-subtitle">{subtitle}</p>
@@ -43,7 +39,7 @@ export function CaseStudy({ project }: { project: Project }) {
           )}
         </section>
       ))}
-      <a className="text-link" href={backLink}>← {backLabel}</a>
+      <a className="text-link" href="/#projects">← Back to work</a>
     </article>
   );
 }
