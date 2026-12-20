@@ -23,7 +23,7 @@ function ProjectGrid({
   return (
     <div className="project-grid">
       {entries.map(({ slug, title, description, image, imageAlt }) => (
-        <article className="project-card" key={slug}>
+        <article id={slug} className="project-card" key={slug}>
           {image && <img className="project-image" src={image} alt={imageAlt} loading="lazy" />}
           <div className="project-content">
             <h3>{title}</h3>

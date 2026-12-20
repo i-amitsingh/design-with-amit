@@ -15,8 +15,18 @@ export default function App() {
 
   useLayoutEffect(() => {
     if (project) document.title = `${project.title} | Amit Singh`;
-    const hash = window.location.hash;
-    if (!project && hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+    if (project) return;
+
+    function followSectionLink() {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (!target) return;
+      history.replaceState(history.state, "", location.pathname + location.search);
+      target.scrollIntoView();
+    }
+
+    followSectionLink();
+    window.addEventListener("hashchange", followSectionLink);
+    return () => window.removeEventListener("hashchange", followSectionLink);
   }, [project]);
 
   return (

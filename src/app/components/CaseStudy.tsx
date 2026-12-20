@@ -1,11 +1,23 @@
+import type { MouseEvent } from "react";
 import type { Project } from "../data/projects";
+
+function returnToWork(event: MouseEvent<HTMLAnchorElement>) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  // Reuse the homepage history entry so the browser restores its scroll position.
+  const from = document.referrer && new URL(document.referrer);
+  if (from && from.origin === location.origin && from.pathname === "/" && history.length > 1) {
+    event.preventDefault();
+    history.back();
+  }
+}
 
 export function CaseStudy({ project }: { project: Project }) {
   const { slug, title, subtitle, description, image, imageAlt, codeLinks, sections } = project;
 
   return (
     <article className="study">
-      <a className="text-link" href="/#projects">← Back to work</a>
+      <a className="text-link" href={`/#${slug}`} onClick={returnToWork}>← Back to work</a>
       <header className="study-intro">
         <h1>{title}</h1>
         <p className="study-subtitle">{subtitle}</p>
@@ -39,7 +51,7 @@ export function CaseStudy({ project }: { project: Project }) {
           )}
         </section>
       ))}
-      <a className="text-link" href="/#projects">← Back to work</a>
+      <a className="text-link" href={`/#${slug}`} onClick={returnToWork}>← Back to work</a>
     </article>
   );
 }

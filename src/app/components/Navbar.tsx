@@ -40,8 +40,8 @@ export function Navbar() {
       </a>
       <div className="header-controls">
         <nav aria-label="Main navigation">
-          <a href="/#about">About</a>
           <a href="/#projects">Works</a>
+          <a href="/#about">About</a>
           <a href="/#experience">Experience</a>
         </nav>
         <button
