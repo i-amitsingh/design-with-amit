@@ -1,3 +1,4 @@
+import { AeroViaEngineering } from "./AeroViaEngineering";
 import type { MouseEvent } from "react";
 import type { Project } from "../data/projects";
 
@@ -31,11 +32,49 @@ export function CaseStudy({ project }: { project: Project }) {
         )}
       </header>
       {image && <img className="study-cover" src={image} alt={imageAlt} />}
-      {sections.map(({ title: heading, text, items, gallery }) => (
+      {slug === "aerovia" && (
+        <nav className="study-index" aria-label="Case study contents">
+          <label htmlFor="study-jump">Jump to section</label>
+          <select id="study-jump" value="" onChange={(event) => {
+            const heading = document.getElementById(event.target.value);
+            heading?.focus({ preventScroll: true });
+            heading?.scrollIntoView();
+          }}>
+            <option value="" disabled>Explore the case study</option>
+            {sections.map(({ title }, index) => (
+              <option key={title} value={`part-${index}`}>{index + 1}. {title}</option>
+            ))}
+          </select>
+        </nav>
+      )}
+      {sections.map(({ title: heading, text, items, gallery, figure, benchmark, engineering }, index) => (
         <section className="study-section" key={heading}>
-          <h2>{heading}</h2>
+          <h2 id={`part-${index}`} tabIndex={-1}>{heading}</h2>
           {text && <p>{text}</p>}
           {items && <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>}
+          {engineering && <AeroViaEngineering />}
+          {benchmark && (
+            <figure className="benchmark">
+              <table>
+                <caption>Local response times in milliseconds · 80 requests per operation</caption>
+                <thead><tr><th scope="col">Operation</th><th scope="col">Median</th><th scope="col">95th percentile</th><th scope="col">Max</th></tr></thead>
+                <tbody>
+                  {benchmark.map(([name, median, p95, max]) => (
+                    <tr key={name}><th scope="row">{name}</th><td>{median}</td><td>{p95}</td><td>{max}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+              <figcaption>Eight local clients made 240 requests. For mock searches, 95% finished within 91 ms. This brief test excluded public networks, airline response times, payment and email delivery.</figcaption>
+            </figure>
+          )}
+          {figure && (
+            <figure className="study-figure">
+              <a href={`/works/${slug}/${figure.file}.jpg`} target="_blank" rel="noreferrer">
+                <img src={`/works/${slug}/${figure.file}.jpg`} alt={figure.alt} loading="lazy" />
+              </a>
+              <figcaption>{figure.caption}</figcaption>
+            </figure>
+          )}
           {gallery && (
             <div className={`study-gallery study-gallery--${gallery.name}`}>
               {Array.from({ length: gallery.count }, (_, index) => {

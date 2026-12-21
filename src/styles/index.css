@@ -168,3 +168,39 @@ nav a:hover, .wordmark:hover { text-decoration: underline; }
   .theme-switch { grid-area: 1 / 2; }
   nav { grid-column: 1 / -1; justify-content: space-between; gap: 0 .75rem; }
 }
+
+#aerovia { grid-column: 1 / -1; }
+#aerovia .project-image { aspect-ratio: 1440 / 940; }
+.study-figure { margin: 1.5rem 0 0; }
+.study-figure a { display: block; width: fit-content; max-width: 100%; margin-inline: auto; cursor: zoom-in; }
+.study-figure img { display: block; max-width: 100%; max-height: 36rem; border-radius: .6rem; border: 1px solid var(--line); }
+.study-figure figcaption { margin-top: .75rem; font-size: .9rem; line-height: 1.5; color: var(--muted); text-align: center; }
+@media (min-width: 43rem) {
+  #aerovia { flex-direction: row; align-items: center; }
+  #aerovia .project-image { width: 56%; border-radius: .6rem 0 0 .6rem; }
+  #aerovia .project-content { padding: clamp(1.25rem, 3vw, 2.5rem); }
+  #aerovia h3 { font-size: 1.65rem; }
+}
+
+.study-index { margin-top: 1.5rem; align-items: center; font-weight: 600; }
+.study-index select { min-width: 0; max-width: 100%; padding: .8rem; font: inherit; font-weight: 400; border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: .45rem; }
+.benchmark { max-width: 46rem; margin: 1.5rem 0 0; font-size: .9rem; }
+.benchmark table { width: 100%; border-collapse: collapse; text-align: right; font-variant-numeric: tabular-nums; }
+.benchmark caption, .benchmark th:first-child { text-align: left; }
+.benchmark caption { padding-bottom: .75rem; font-weight: 600; }
+.benchmark :is(th, td) { padding: .8rem clamp(.25rem, 1.5vw, 1rem); border-bottom: 1px solid var(--line); }
+.benchmark thead { background: var(--image-background); }
+.benchmark figcaption { margin-top: .85rem; line-height: 1.6; color: var(--muted); }
+
+.engineering { max-width: 50rem; }
+.engineering ol { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; padding: 0; gap: 1rem; margin: 1.5rem 0 1rem; }
+.engineering li { padding: 1rem; background: var(--image-background); border-radius: .5rem; font-size: .9rem; line-height: 1.55; }
+.engineering strong { display: block; color: var(--accent); font-size: 1rem; }
+.engineering details { border-bottom: 1px solid var(--line); }
+.engineering summary { padding: 1.1rem 0; color: var(--accent); font-weight: 600; cursor: pointer; line-height: 1.5; }
+.engineering summary:hover { text-decoration: underline; }
+.engineering pre { background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; padding: 1rem; white-space: pre-wrap; font-size: .875rem; line-height: 1.65; }
+.engineering a { margin: .5rem 0; }
+@media (max-width: 42rem) {
+  .engineering ol { grid-template-columns: 1fr; gap: .5rem; }
+}

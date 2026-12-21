@@ -1,3 +1,4 @@
+import { aerovia } from "./aerovia";
 import booklyThumbnail from "../../assets/booklyThumbnail.png";
 import sehatSetuThumbnail from "../../assets/sehatSetuThumbnail.png";
 
@@ -13,6 +14,9 @@ export type Project = {
     title: string;
     text?: string;
     items?: string[];
+    engineering?: boolean;
+    benchmark?: [string, number, number, number][];
+    figure?: { file: string; alt: string; caption: string };
     gallery?: { name: string; count: number };
   }[];
 };
@@ -100,6 +104,7 @@ export const projects: Project[] = [
 ];
 
 export const technicalProjects: Project[] = [
+  aerovia,
   {
     slug: "lumi-gpt",
     title: "Lumi GPT",
