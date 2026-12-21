@@ -48,8 +48,8 @@ export const aerovia: Project = {
     },
     {
       title: "Reviewing the trip while entering names",
-      text: "After selection, the itinerary stays beside the passenger form on desktop. A traveller can check both dates and the total before entering the name on their ID. Change flight takes them back to the options if either leg looks wrong.",
-      figure: { file: "passenger", alt: "Passenger details form next to both flights and a ₹15,000 total", caption: "The sample fare is ₹15,000 for both legs. The itinerary remains visible through passenger entry." },
+      text: "The live demo asks for each traveller’s full name and date of birth. On desktop, both flights and the total stay visible beside the form. Travellers can choose Change flight to revisit their selection before review.",
+      figure: { file: "passenger-live", alt: "Full name and Date of birth fields beside a Bengaluru–New Delhi return itinerary", caption: "The live demo shows a simulated round-trip fare of ₹6,855, including taxes." },
     },
     {
       title: "What happens after payment?",
