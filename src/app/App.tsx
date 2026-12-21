@@ -24,9 +24,21 @@ export default function App() {
       target.scrollIntoView();
     }
 
+    function restoreProjectPosition() {
+      const { projectScroll, ...rest } = history.state ?? {};
+      if (typeof projectScroll !== "number") return;
+      history.replaceState(rest, "");
+      requestAnimationFrame(() => window.scrollTo(0, projectScroll));
+    }
+
+    if (!location.hash) restoreProjectPosition();
     followSectionLink();
+    window.addEventListener("pageshow", restoreProjectPosition);
     window.addEventListener("hashchange", followSectionLink);
-    return () => window.removeEventListener("hashchange", followSectionLink);
+    return () => {
+      window.removeEventListener("hashchange", followSectionLink);
+      window.removeEventListener("pageshow", restoreProjectPosition);
+    };
   }, [project]);
 
   return (

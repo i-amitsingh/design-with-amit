@@ -28,7 +28,12 @@ function ProjectGrid({
           <div className="project-content">
             <h3>{title}</h3>
             <p>{description}</p>
-            <a className="text-link" href={`/works/${slug}`} aria-label={`${linkLabel} for ${title}`}>
+            <a className="text-link" href={`/works/${slug}`}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                history.replaceState({ ...history.state, projectScroll: window.scrollY }, "");
+              }}
+              aria-label={`${linkLabel} for ${title}`}>
               {linkLabel} <span aria-hidden="true">→</span>
             </a>
           </div>
