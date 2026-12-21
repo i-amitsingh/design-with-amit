@@ -5,6 +5,10 @@ export const aerovia: Project = {
   title: "AeroVia",
   subtitle: "When is a flight actually confirmed?",
   description: "A booking platform for scheduled flights and private charters. Travellers can compare fares, request an aircraft and track what happens after they pay.",
+  demo: {
+    url: "https://aerovia-preview.netlify.app/",
+    note: "Frontend on Netlify · API on Render. Flights and payments are simulated. Use fictional passenger details.",
+  },
   image: "/works/aerovia/planner.jpg",
   imageAlt: "AeroVia trip planner with a Bengaluru to New Delhi flight selected",
   codeLinks: [
@@ -140,7 +144,7 @@ export const aerovia: Project = {
       items: [
         "A separate migration step updates the database before the application starts. The running API has restricted database permissions.",
         "The readiness check tests database and cache connectivity. Prometheus collects private service metrics from both replicas.",
-        "The release check verified HTTPS and private routes on the temporary runner. Public hosting, DNS verification and provider acceptance remain open.",
+        "The release check verified HTTPS and private routes on the temporary runner. The public demo runs separately on Netlify and Render. Real bookings still require provider acceptance and production verification.",
       ],
     },
     {

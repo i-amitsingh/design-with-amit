@@ -1,3 +1,4 @@
+import { StudyIndex } from "./StudyIndex";
 import { AeroViaEngineering } from "./AeroViaEngineering";
 import type { MouseEvent } from "react";
 import type { Project } from "../data/projects";
@@ -23,6 +24,15 @@ export function CaseStudy({ project }: { project: Project }) {
         <h1>{title}</h1>
         <p className="study-subtitle">{subtitle}</p>
         <p>{description}</p>
+        {project.demo && (
+          <section className="demo-panel" aria-label="Deployment status">
+            <div>
+              <span className="demo-status">Live demo</span>
+              <p>{project.demo.note}</p>
+            </div>
+            <a className="button" href={project.demo.url} target="_blank" rel="noreferrer">Open demo ↗</a>
+          </section>
+        )}
         {codeLinks && (
           <div className="study-source-links">
             {codeLinks.map(({ label, url }) => (
@@ -32,21 +42,7 @@ export function CaseStudy({ project }: { project: Project }) {
         )}
       </header>
       {image && <img className="study-cover" src={image} alt={imageAlt} />}
-      {slug === "aerovia" && (
-        <nav className="study-index" aria-label="Case study contents">
-          <label htmlFor="study-jump">Jump to section</label>
-          <select id="study-jump" value="" onChange={(event) => {
-            const heading = document.getElementById(event.target.value);
-            heading?.focus({ preventScroll: true });
-            heading?.scrollIntoView();
-          }}>
-            <option value="" disabled>Explore the case study</option>
-            {sections.map(({ title }, index) => (
-              <option key={title} value={`part-${index}`}>{index + 1}. {title}</option>
-            ))}
-          </select>
-        </nav>
-      )}
+      {slug === "aerovia" && <StudyIndex sections={sections} />}
       {sections.map(({ title: heading, text, items, gallery, figure, benchmark, engineering }, index) => (
         <section className="study-section" key={heading}>
           <h2 id={`part-${index}`} tabIndex={-1}>{heading}</h2>

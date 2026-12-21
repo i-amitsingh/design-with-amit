@@ -7,6 +7,7 @@ export type Project = {
   title: string;
   subtitle: string;
   description: string;
+  demo?: { url: string; note: string };
   image?: string;
   imageAlt?: string;
   codeLinks?: { label: string; url: string }[];

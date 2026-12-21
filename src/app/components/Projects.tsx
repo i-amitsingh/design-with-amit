@@ -22,11 +22,11 @@ function ProjectGrid({
 }) {
   return (
     <div className="project-grid">
-      {entries.map(({ slug, title, description, image, imageAlt }) => (
+      {entries.map(({ slug, title, description, image, imageAlt, demo }) => (
         <article id={slug} className="project-card" key={slug}>
           {image && <img className="project-image" src={image} alt={imageAlt} loading="lazy" />}
           <div className="project-content">
-            <h3>{title}</h3>
+            <h3>{title}{demo && <span className="demo-status">Live demo</span>}</h3>
             <p>{description}</p>
             <a className="text-link" href={`/works/${slug}`}
               onClick={(event) => {
